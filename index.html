@@ -32,6 +32,7 @@
     <symbol id="i-star" viewBox="0 0 24 24" fill="currentColor" stroke="#1B1030" stroke-width="1.4" stroke-linejoin="round"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"/></symbol>
     <symbol id="i-heart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20c-5-4-8-6.6-8-10a4.2 4.2 0 0 1 8-1.8A4.2 4.2 0 0 1 20 10c0 3.4-3 6-8 10z"/></symbol>
     <symbol id="i-sliders" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></symbol>
+    <symbol id="i-gear" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></symbol>
     <symbol id="i-person" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width=".6"><circle cx="12" cy="9" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
   </defs>
 </svg>
@@ -91,6 +92,7 @@
         <div class="logo" id="logoBox"><img id="logoImg" alt="" hidden><span class="ph" id="logoPh">[YOUR LOGO]</span></div>
         <span class="badge" id="badge" hidden></span>
         <div class="iconbtns">
+          <button type="button" class="iconbtn" id="staffBtn" aria-label="Staff settings (PIN required)" title="Staff settings"><svg width="20" height="20"><use href="#i-gear"/></svg></button>
           <button type="button" class="iconbtn" id="bigBtn" aria-pressed="false" aria-label="Larger text and high contrast"><svg width="20" height="20"><use href="#i-text"/></svg></button>
           <button type="button" class="iconbtn" id="voiceBtn" aria-pressed="false" aria-label="Voice guide"><svg width="20" height="20"><use href="#i-speaker"/></svg></button>
         </div>
@@ -255,7 +257,6 @@
         <div class="stack" style="gap:6px"><span class="small" style="font-weight:600;color:#0F172A">Time limit</span><div class="seg" data-seg="maxSeconds"></div></div>
         <div class="stack" style="gap:6px"><span class="small" style="font-weight:600;color:#0F172A">Reminder before the end</span><div class="seg" data-seg="remindAt"></div></div>
         <div class="stack" style="gap:6px"><span class="small" style="font-weight:600;color:#0F172A">Video quality</span><div class="seg" data-seg="quality"></div></div>
-        <button type="button" class="toggle" data-toggle="sounds"><span>Countdown sounds</span><span class="track"></span></button>
         <button type="button" class="toggle" data-toggle="hostMessages"><span>Opening &amp; closing host messages</span><span class="track"></span></button>
         <button type="button" class="toggle" data-toggle="voiceGuide"><span>Voice guide on by default</span><span class="track"></span></button>
       </div>
@@ -286,7 +287,7 @@
     <ul class="checks">
       <li id="ck-camera"><div class="ic">·</div><div><b>Camera</b><small>Checking…</small></div></li>
       <li id="ck-mic"><div class="ic">·</div><div><b>Microphone</b><small>Say something…</small></div><div class="meter" style="width:120px" aria-hidden="true"></div></li>
-      <li id="ck-speaker"><div class="ic">·</div><div><b>Speaker</b><small>Play the test sound and check you can hear it</small></div><button type="button" class="btn secondary sm" id="playTest">Play sound</button><button type="button" class="btn secondary sm" id="heardYes">I heard it</button></li>
+      <li id="ck-speaker"><div class="ic">·</div><div><b>Speaker</b><small>Play your opening message and check you can hear it</small></div><button type="button" class="btn secondary sm" id="playTest">Play message</button><button type="button" class="btn secondary sm" id="heardYes">I heard it</button></li>
       <li id="ck-storage"><div class="ic">·</div><div><b>Storage</b><small>Checking…</small></div></li>
       <li id="ck-net"><div class="ic">·</div><div><b>Internet</b><small>Checking…</small></div></li>
       <li id="ck-upload"><div class="ic">·</div><div><b>Upload to the host gallery</b><small>Sends a tiny test image (deleted after 24 hours)</small></div><button type="button" class="btn secondary sm" id="testUpload">Test upload</button></li>

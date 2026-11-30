@@ -121,29 +121,7 @@
   window.addEventListener('offline', () => { U.kick(); renderStaff(); });
   setInterval(() => U.kick(), 30000);
 
-  // ---------- Sounds ----------
-  let sfx = null;
-  const sfxCtx = () => {
-    const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return null;
-    try { if (!sfx || sfx.state === 'closed') sfx = new AC(); if (sfx.state === 'suspended') sfx.resume().catch(() => {}); } catch (e) { return null; }
-    return sfx;
-  };
-  const tone = (freq, dur, delay = 0, vol = 0.2, type = 'sine') => {
-    const ctx = sfxCtx(); if (!ctx) return;
-    const t = ctx.currentTime + delay, o = ctx.createOscillator(), g = ctx.createGain();
-    o.type = type; o.frequency.setValueAtTime(freq, t);
-    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + 0.012); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
-    o.connect(g); g.connect(ctx.destination); o.start(t); o.stop(t + dur + 0.05);
-  };
-  const play = (kind, force) => {
-    if (!S.sounds && !force) return;
-    if (kind === 'tick') tone(880, 0.14, 0, 0.22);
-    else if (kind === 'go') { tone(1320, 0.45, 0, 0.26); tone(1980, 0.3, 0, 0.06); }
-    else if (kind === 'warn') { tone(660, 0.18, 0, 0.2, 'triangle'); tone(880, 0.26, 0.2, 0.2, 'triangle'); }
-    else if (kind === 'final') tone(990, 0.1, 0, 0.16, 'square');
-    else if (kind === 'end') { tone(1320, 0.18, 0, 0.22); tone(990, 0.18, 0.18, 0.22); tone(660, 0.4, 0.36, 0.22); }
-    else if (kind === 'test') { tone(660, 0.25, 0, 0.25); tone(880, 0.25, 0.3, 0.25); tone(1100, 0.35, 0.6, 0.25); }
-  };
+  // ---------- Host messages (your own recordings only; the app makes no sounds of its own) ----------
   const clips = { open: $('#clip-open'), close: $('#clip-close') };
   const stopClips = () => { clearTimer('clip'); Object.values(clips).forEach((c) => { c.onended = c.onerror = null; c.pause(); }); };
   const playClip = (el, done) => {
@@ -348,7 +326,7 @@
     refresh();
   }
 
-  $('#ctaBtn').addEventListener('click', async () => { sfxCtx(); show('ready'); M.error = null; await ensureStream(); refresh(); });
+  $('#ctaBtn').addEventListener('click', async () => { show('ready'); M.error = null; await ensureStream(); refresh(); });
   $('#retryBtn').addEventListener('click', () => { M.camId = ''; M.micId = ''; M.error = null; ensureStream(true); });
   $$('[data-act="reset"]').forEach((b) => b.addEventListener('click', () => reset()));
   $$('[data-act="cancel"]').forEach((b) => b.addEventListener('click', () => { clearTimer('cd'); stopClips(); show('ready'); }));
@@ -367,16 +345,15 @@
   // ---------- Countdown & host message ----------
   function countdown(then) {
     show('countdown');
-    let n = 3; $('#countdown').textContent = n; play('tick');
+    let n = 3; $('#countdown').textContent = n;
     clearTimer('cd');
     timers.cd = setInterval(() => {
       n -= 1;
-      if (n <= 0) { clearTimer('cd'); play('go'); then(); }
-      else { $('#countdown').textContent = n; play('tick'); }
+      if (n <= 0) { clearTimer('cd'); then(); }
+      else { $('#countdown').textContent = n; }
     }, 1000);
   }
   $('#startBtn').addEventListener('click', () => {
-    sfxCtx();
     if (!streamOk()) return;
     if (S.hostMessages) { show('intro'); playClip(clips.open, () => { if (state.screen === 'intro') countdown(record); }); }
     else countdown(record);
@@ -478,14 +455,14 @@
       $('#timer').classList.toggle('warn', warn); $('#remaining').classList.toggle('warn', warn); $('#progress').classList.toggle('warn', warn);
       $('#progress > div').style.width = Math.min(100, (el / max) * 100).toFixed(1) + '%';
       $('#warnBanner').hidden = !warn; $('#warnText').textContent = sec === 1 ? '1 second left' : sec + ' seconds left · wrap up';
-      if (warn && !state.warned) { state.warned = true; if (S.remindAt > 3) play('warn'); }
+      if (warn && !state.warned) state.warned = true;
       const fin = left > 0 && sec <= 3; $('#finalNum').hidden = !fin; $('#finalNum').textContent = sec;
-      if (fin && sec !== state.lastFinal) { state.lastFinal = sec; play('final'); }
+      if (fin && sec !== state.lastFinal) state.lastFinal = sec;
       if (el >= max) stopRec();
     };
     ui(); clearTimer('rec'); timers.rec = setInterval(ui, 200);
   }
-  function stopRec() { clearTimer('rec'); if (M.rec && M.rec.state !== 'inactive') { M.rec.stop(); play('end'); } }
+  function stopRec() { clearTimer('rec'); if (M.rec && M.rec.state !== 'inactive') { M.rec.stop(); } }
   $('#stopBtn').addEventListener('click', stopRec);
 
   // ---------- Review ----------
@@ -571,6 +548,8 @@
     corner.addEventListener('pointerdown', () => { clearTimer('corner'); timers.corner = setTimeout(openPin, 3000); });
     ['pointerup', 'pointerleave', 'pointercancel'].forEach((ev) => corner.addEventListener(ev, cancel));
   }
+  const staffBtn = $('#staffBtn');
+  if (REMOTE) staffBtn.remove(); else staffBtn.addEventListener('click', () => openPin());
   function openPin() { if (state.screen === 'recording') return; pin = ''; drawPin(); $('#pinLayer').hidden = false; }
   function drawPin() { $$('#pinDots i').forEach((d, i) => d.classList.toggle('on', i < pin.length)); }
   $('#keypad').addEventListener('click', (e) => {
@@ -684,7 +663,7 @@
   }
   async function openCheck() { $('#checkLayer').hidden = false; await runCheck(); }
   async function runCheck() {
-    ['camera', 'mic', 'speaker', 'storage', 'net', 'upload', 'rec'].forEach((k) => setCheck(k, '', k === 'speaker' ? 'Play the test sound and check you can hear it' : k === 'upload' ? 'Sends a tiny test image (deleted after 24 hours)' : 'Checking…'));
+    ['camera', 'mic', 'speaker', 'storage', 'net', 'upload', 'rec'].forEach((k) => setCheck(k, '', k === 'speaker' ? 'Play your opening message and check you can hear it' : k === 'upload' ? 'Sends a tiny test image (deleted after 24 hours)' : 'Checking…'));
     const t = pickType();
     setCheck('rec', t ? 'ok' : 'warn', t ? 'This browser can record video (' + t.split(';')[0] + ')' : 'This browser cannot record video. Use current Chrome, Edge, Safari or Firefox.');
     M.heard = false;
@@ -709,7 +688,7 @@
   }
   $('#runCheck').addEventListener('click', runCheck);
   $('#closeCheck').addEventListener('click', () => { $('#checkLayer').hidden = true; refresh(); renderStaff(); });
-  $('#playTest').addEventListener('click', () => { play('test', true); setCheck('speaker', '', 'Did you hear three rising notes? Tap “I heard it”.'); });
+  $('#playTest').addEventListener('click', () => { const c = clips.open; stopClips(); try { c.currentTime = 0; } catch (e) {} c.play().catch(() => {}); setCheck('speaker', '', 'Playing your opening message. Did you hear it clearly? Tap “I heard it”.'); });
   $('#heardYes').addEventListener('click', () => setCheck('speaker', 'ok', 'Speaker works'));
   $('#testUpload').addEventListener('click', async () => {
     setCheck('upload', '', 'Uploading a tiny test image…');

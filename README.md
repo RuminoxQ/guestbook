@@ -13,7 +13,7 @@ A browser-based **video guestbook** for any kind of event — conferences, parti
 
 1. Edit **`config.js`** on GitHub: `theme`, event name, who messages are for (`audience`), subtitle, date, brand colour, optional `logoUrl` and questions. These apply to every device, including guests’ phones. (Staff can also change them per device in **Staff panel → Event type / Event details / Branding**; a logo uploaded there stays on that device only.)
 2. On each guestbook device, open the guestbook, tap **Record video & audio** once and choose **Allow** for the camera and microphone. In Chrome/Edge also set Camera and Microphone to **Allow** in the site settings; on iPad, Settings → Apps → Safari → Camera / Microphone → Allow.
-3. Open the **Staff panel**: press and hold the **top-left corner** of the screen for 3 seconds, then enter the PIN (default `2580` — change it straight away under Kiosk & security; each device keeps its own PIN).
+3. Open the **Staff panel**: tap the **gear button** (top right of the controls) — or press and hold the top-left corner for 3 seconds — then enter the PIN (default `2580` — change it straight away under Kiosk & security; each device keeps its own PIN).
 4. In the Staff panel, run the **Device check** (camera, microphone, speaker, storage, internet, test upload).
 
 ## During the event
@@ -27,7 +27,7 @@ Open the **host gallery**, enter the gallery code (the part after `guestbook-` i
 
 ## Staff settings (per device)
 
-Event type, event details, logo, brand colour, questions, time limit, time-left reminder, video quality (Saver / Standard / High), countdown sounds, host messages, voice guide, overlay on/off, kiosk mode, idle timeout, thank-you time and PIN. Settings are stored in that device’s browser.
+Event type, event details, logo, brand colour, questions, time limit, time-left reminder, video quality (Saver / Standard / High), host messages, voice guide, overlay on/off, kiosk mode, idle timeout, thank-you time and PIN. Settings are stored in that device’s browser.
 
 ## 24-hour clean-up
 
