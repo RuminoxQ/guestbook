@@ -25,6 +25,10 @@ A browser-based **video guestbook** for any kind of event — conferences, parti
 
 Open the **host gallery**, enter the gallery code (the part after `guestbook-` in the `GUESTBOOK_TAG` repository variable) and use **Download all (.zip)** **within 24 hours**.
 
+## Using a DSLR, external webcam or separate microphone
+
+iPads with USB-C (iPadOS 17 or later) can use a USB webcam or an HDMI capture card (DSLR → HDMI → capture card → USB-C hub with power pass-through → iPad). Open **Staff panel → Camera & microphone**, choose the camera and microphone once, and the device remembers them. If a remembered device is unplugged, the guestbook falls back to the default and switches back when it is plugged in again. Bluetooth microphones (for example a Bluetooth handset) depend on Safari support — test with **Device check** before the event.
+
 ## Staff settings (per device)
 
 Event type, event details, logo, brand colour, questions, time limit, time-left reminder, video quality (Saver / Standard / High), host messages, overlay on/off, kiosk mode, idle timeout, thank-you time and PIN. Settings are stored in that device’s browser.

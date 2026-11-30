@@ -155,7 +155,21 @@
   };
 
   // ---------- Media ----------
-  const M = { stream: null, camId: '', micId: '', ac: null, raf: 0, heard: false };
+  const M = { stream: null, camId: '', micId: '', ac: null, raf: 0, heard: false, missing: [] };
+  // Remembered devices (per device): { id, label }. Matched by id first, then by name, because some
+  // browsers change device ids between visits.
+  const matchSaved = (list, saved) => saved ? (list.find((d) => d.deviceId && d.deviceId === saved.id) || list.find((d) => d.label && d.label === saved.label) || null) : null;
+  async function resolveSaved() {
+    M.missing = [];
+    if (!S.cam && !S.mic) return;
+    try {
+      const all = await navigator.mediaDevices.enumerateDevices();
+      const cams = all.filter((d) => d.kind === 'videoinput'), mics = all.filter((d) => d.kind === 'audioinput');
+      const c = matchSaved(cams, S.cam), m = matchSaved(mics, S.mic);
+      if (S.cam) { if (c) M.camId = c.deviceId; else { M.camId = ''; M.missing.push('camera “' + (S.cam.label || 'saved') + '”'); } }
+      if (S.mic) { if (m) M.micId = m.deviceId; else { M.micId = ''; M.missing.push('microphone “' + (S.mic.label || 'saved') + '”'); } }
+    } catch (e) {}
+  }
   const live = $('#live');
   $$('.meter').forEach((m) => { for (let i = 0; i < 20; i++) m.appendChild(document.createElement('i')); });
 
@@ -173,14 +187,15 @@
     if (!window.isSecureContext) return fail('insecure');
     if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return fail('unsupported');
     $('#busy').hidden = false; $('#errorLayer').hidden = true;
+    await resolveSaved();
     const audio = Object.assign({ echoCancellation: true, noiseSuppression: true, autoGainControl: true }, M.micId ? { deviceId: { exact: M.micId } } : {});
     const video = Object.assign({ width: { ideal: 1920 }, height: { ideal: 1080 }, frameRate: { ideal: 30 } }, M.camId ? { deviceId: { exact: M.camId } } : { facingMode: 'user' });
     try {
       let s;
       try { s = await navigator.mediaDevices.getUserMedia({ audio, video }); }
       catch (e) {
-        if ((e.name === 'NotFoundError' || e.name === 'OverconstrainedError') && (M.camId || M.micId)) { M.camId = ''; M.micId = ''; return ensureStream(true); }
-        throw e;
+        if ((e.name === 'NotFoundError' || e.name === 'OverconstrainedError') && (M.camId || M.micId)) { M.camId = ''; M.micId = ''; M.missing = ['saved camera or microphone']; s = await navigator.mediaDevices.getUserMedia({ audio: Object.assign({}, audio, { deviceId: undefined }), video: Object.assign({}, video, { deviceId: undefined, facingMode: 'user' }) }); }
+        else throw e;
       }
       M.stream = s;
       const vt = s.getVideoTracks()[0], at = s.getAudioTracks()[0];
@@ -236,12 +251,23 @@
     if (!navigator.mediaDevices || !navigator.mediaDevices.enumerateDevices) return { cams: [], mics: [] };
     const all = await navigator.mediaDevices.enumerateDevices();
     const cams = all.filter((d) => d.kind === 'videoinput'), mics = all.filter((d) => d.kind === 'audioinput' && d.deviceId !== 'communications');
-    const fillSel = (sel, list, label, cur) => {
+    const fillSel = (sel, list, label, saved) => {
       sel.innerHTML = '';
-      if (!list.length || !list.some((d) => d.deviceId)) { const o = document.createElement('option'); o.textContent = 'Default ' + label.toLowerCase(); sel.appendChild(o); return; }
-      list.forEach((d, i) => { const o = document.createElement('option'); o.value = d.deviceId; o.textContent = d.label || label + ' ' + (i + 1); if (d.deviceId === cur) o.selected = true; sel.appendChild(o); });
+      const auto = document.createElement('option'); auto.value = ''; auto.textContent = 'Automatic (' + label.toLowerCase() + ' the device picks)'; sel.appendChild(auto);
+      const hit = matchSaved(list, saved);
+      list.filter((d) => d.deviceId).forEach((d, i) => { const o = document.createElement('option'); o.value = d.deviceId; o.textContent = d.label || label + ' ' + (i + 1); if (hit && hit.deviceId === d.deviceId) o.selected = true; sel.appendChild(o); });
+      if (saved && !hit) { const o = document.createElement('option'); o.value = '__missing'; o.textContent = (saved.label || label) + ' (not connected)'; o.selected = true; o.disabled = true; sel.appendChild(o); }
     };
-    fillSel($('#camSel'), cams, 'Camera', M.camId); fillSel($('#micSel'), mics, 'Microphone', M.micId);
+    ['#camSel', '#staffCam'].forEach((s) => fillSel($(s), cams, 'Camera', S.cam));
+    ['#micSel', '#staffMic'].forEach((s) => fillSel($(s), mics, 'Microphone', S.mic));
+    const st = $('#devStatus');
+    if (st) {
+      const parts = [];
+      parts.push(S.cam ? (matchSaved(cams, S.cam) ? 'Camera: ' + S.cam.label : 'Camera “' + S.cam.label + '” is not connected — using the default for now') : 'Camera: automatic');
+      parts.push(S.mic ? (matchSaved(mics, S.mic) ? 'Microphone: ' + S.mic.label : 'Microphone “' + S.mic.label + '” is not connected — using the default for now') : 'Microphone: automatic');
+      st.textContent = parts.join(' · ');
+      st.className = 'notice ' + ((S.cam && !matchSaved(cams, S.cam)) || (S.mic && !matchSaved(mics, S.mic)) ? 'warn' : 'ok');
+    }
     return { cams, mics };
   }
   if (navigator.mediaDevices && navigator.mediaDevices.addEventListener) {
@@ -249,12 +275,20 @@
       const { cams, mics } = await listDevices();
       if (state.screen === 'recording') return;
       const camGone = M.camId && !cams.some((c) => c.deviceId === M.camId), micGone = M.micId && !mics.some((m) => m.deviceId === M.micId);
+      const wantCam = matchSaved(cams, S.cam), wantMic = matchSaved(mics, S.mic);
+      const savedBack = (wantCam && wantCam.deviceId !== M.camId) || (wantMic && wantMic.deviceId !== M.micId);
       if (camGone) M.camId = ''; if (micGone) M.micId = '';
-      if (camGone || micGone || (!M.stream && state.screen === 'ready')) ensureStream(true);
+      if (camGone || micGone || savedBack || (!M.stream && state.screen === 'ready')) ensureStream(true);
     });
   }
-  $('#camSel').addEventListener('change', (e) => { M.camId = e.target.value; ensureStream(true); });
-  $('#micSel').addEventListener('change', (e) => { M.micId = e.target.value; ensureStream(true); });
+  function pickDevice(kind, sel) {
+    const v = sel.value; if (v === '__missing') return;
+    const label = v ? sel.options[sel.selectedIndex].textContent : '';
+    if (kind === 'cam') { S.cam = v ? { id: v, label } : null; M.camId = v; } else { S.mic = v ? { id: v, label } : null; M.micId = v; }
+    saveSettings(); ensureStream(true).then(() => listDevices());
+  }
+  ['#camSel', '#staffCam'].forEach((s) => $(s).addEventListener('change', (e) => pickDevice('cam', e.target)));
+  ['#micSel', '#staffMic'].forEach((s) => $(s).addEventListener('change', (e) => pickDevice('mic', e.target)));
 
   // ---------- Screens ----------
   const state = { screen: 'welcome', blob: null, url: '', ext: 'webm', duration: 0, lastId: null, promptIdx: 0 };
@@ -618,7 +652,7 @@
     $('#closeStaff').addEventListener('click', () => { $('#staffLayer').hidden = true; });
     $('#openCheck').addEventListener('click', openCheck);
   }
-  function openStaff() { $('#staffLayer').hidden = false; renderStaff(true); }
+  function openStaff() { $('#staffLayer').hidden = false; renderStaff(true); listDevices().catch(() => {}); }
   async function renderStaff(fillPrompts) {
     if ($('#staffLayer').hidden) return;
     $$('[data-theme-pick]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.themePick === S.theme)));

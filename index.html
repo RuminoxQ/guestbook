@@ -140,7 +140,7 @@
         <p class="lead">Check you’re in the picture, then press record. There’s a 3-second countdown.</p>
         <div class="meter" aria-hidden="true"></div>
         <details class="devices">
-          <summary><svg width="18" height="18"><use href="#i-sliders"/></svg>Camera &amp; microphone</summary>
+          <summary><svg width="18" height="18"><use href="#i-sliders"/></svg>Camera &amp; microphone (remembered on this device)</summary>
           <div class="stack">
             <label class="field">Camera<select id="camSel"></select></label>
             <label class="field">Microphone<select id="micSel"></select></label>
@@ -267,6 +267,14 @@
         <button type="button" class="toggle" data-toggle="prompts"><span>Show question cards while recording</span><span class="track"></span></button>
         <label class="field">One per line · {audience} is replaced with who messages are for<textarea data-set="promptsText"></textarea></label>
         <button type="button" class="btn secondary sm" id="resetPrompts">Use the event type’s questions</button>
+      </div>
+      <div class="card">
+        <h2>Camera &amp; microphone</h2>
+        <p class="small">Choose once and this device remembers them, even after a restart. Use this for a DSLR through a capture card, an external webcam or a separate microphone.</p>
+        <label class="field">Camera<select id="staffCam"></select></label>
+        <label class="field">Microphone<select id="staffMic"></select></label>
+        <div class="notice ok" id="devStatus" role="status">Camera: automatic · Microphone: automatic</div>
+        <p class="small">If a remembered device is unplugged, the guestbook uses the default until it is plugged back in, then switches back by itself.</p>
       </div>
       <div class="card">
         <h2>Recording</h2>
