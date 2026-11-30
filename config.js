@@ -25,7 +25,7 @@ window.GUESTBOOK_CONFIG = {
     maxSeconds: 90,        // recording time limit
     remindAt: 10,          // seconds before the end to remind guests (0 = off)
     quality: 'standard',   // 'saver' | 'standard' | 'high'
-    sounds: true,          // countdown beeps, time-left chime, last-seconds ticks and end tone
+    sounds: true,          // countdown beeps, start tone, time-left chime, last-seconds ticks and end tone
     hostMessages: true,    // opening and closing messages from the hosts
     prompts: true,         // prompt cards during recording
     overlay: true,         // event name / logo saved into videos

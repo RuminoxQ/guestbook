@@ -138,6 +138,7 @@
   const play = (kind, force) => {
     if (!S.sounds && !force) return;
     if (kind === 'tick') tone(880, 0.14, 0, 0.22);
+    else if (kind === 'go') { tone(1320, 0.45, 0, 0.26); tone(1980, 0.3, 0, 0.06); }
     else if (kind === 'warn') { tone(660, 0.18, 0, 0.2, 'triangle'); tone(880, 0.26, 0.2, 0.2, 'triangle'); }
     else if (kind === 'final') tone(990, 0.1, 0, 0.16, 'square');
     else if (kind === 'end') { tone(1320, 0.18, 0, 0.22); tone(990, 0.18, 0.18, 0.22); tone(660, 0.4, 0.36, 0.22); }
@@ -369,7 +370,7 @@
     clearTimer('cd');
     timers.cd = setInterval(() => {
       n -= 1;
-      if (n <= 0) { clearTimer('cd'); then(); }
+      if (n <= 0) { clearTimer('cd'); play('go'); then(); }
       else { $('#countdown').textContent = n; play('tick'); }
     }, 1000);
   }
