@@ -1,4 +1,4 @@
-# Audio & video guestbook
+# Moments — the event video guestbook
 
 A browser-based **video guestbook** for any kind of event — conferences, parties, weddings. Guests record a short video message (camera + microphone) on a kiosk, tablet or laptop, or on their own phone by scanning a QR code.
 
@@ -47,5 +47,6 @@ Repository secrets `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, `CLOUDINARY_AP
 | `themes.js` | Event types: wording, colours and question packs |
 | `styles.css` | Shared styles |
 | `assets/audio/` | Opening and closing host messages |
+| `og-image.jpg`, `favicon.png`, `apple-touch-icon.png`, `assets/brand/` | Moments logo and link-preview image |
 | `vendor/` | QR code (qrcode-generator, MIT) and zip (JSZip, MIT) libraries |
 | `scripts/cleanup.mjs` | The 24-hour clean-up job |

@@ -308,7 +308,7 @@
     $$('[data-bind="subtitle"]').forEach((el) => { el.textContent = S.subtitle; el.hidden = !S.subtitle; });
     $$('[data-bind="audience"]').forEach((el) => { el.textContent = S.audience; });
     $$('[data-bind="date"]').forEach((el) => { el.textContent = dateLabel(); });
-    document.title = S.eventName + ' · Guestbook';
+    document.title = 'Moments · ' + S.eventName;
     const logo = S.logo || C.logoUrl;
     $('#logoImg').hidden = !logo; if (logo) $('#logoImg').src = logo; else $('#logoImg').removeAttribute('src');
     $('#logoPh').hidden = true;

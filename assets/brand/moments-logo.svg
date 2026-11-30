@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800">
+  <defs>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="14" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="softglow" x="-80%" y="-80%" width="260%" height="260%">
+      <feGaussianBlur stdDeviation="10" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="18" stdDeviation="18" flood-color="#000" flood-opacity="0.45"/>
+    </filter>
+  </defs>
+
+  <rect width="800" height="800" fill="#1D1613"/>
+  <g transform="translate(-28 6)">
+
+  <!-- small dot -->
+  <circle cx="118" cy="268" r="12" fill="#E9B84E"/>
+
+  <!-- video card -->
+  <g transform="rotate(-8 370 420)" filter="url(#shadow)">
+    <rect x="175" y="150" width="390" height="520" rx="30" fill="#F5EFE4"/>
+    <!-- screen -->
+    <rect x="205" y="182" width="330" height="340" rx="20" fill="#E8643F"/>
+    <!-- smiling face -->
+    <circle cx="315" cy="310" r="13" fill="#1D1613"/>
+    <circle cx="425" cy="310" r="13" fill="#1D1613"/>
+    <path d="M300 372 Q370 432 440 372" fill="none" stroke="#1D1613" stroke-width="13" stroke-linecap="round"/>
+    <!-- playback bar -->
+    <rect x="205" y="560" width="330" height="14" rx="7" fill="#3A2C25"/>
+    <rect x="205" y="560" width="150" height="14" rx="7" fill="#E9B84E"/>
+    <circle cx="355" cy="567" r="15" fill="#E9B84E"/>
+    <!-- little controls -->
+    <path d="M214 608 l22 13 -22 13z" fill="#3A2C25"/>
+    <rect x="258" y="610" width="70" height="10" rx="5" fill="#D9CFBF"/>
+    <rect x="258" y="626" width="44" height="10" rx="5" fill="#D9CFBF"/>
+  </g>
+
+  <!-- speech bubble with sound bars -->
+  <g transform="rotate(6 560 220)">
+    <path d="M470 150 h170 a30 30 0 0 1 30 30 v70 a30 30 0 0 1 -30 30 h-96 l-34 32 v-32 h-40 a30 30 0 0 1 -30 -30 v-70 a30 30 0 0 1 30 -30z" fill="#E9B84E"/>
+    <g fill="#1D1613">
+      <rect x="507" y="203" width="12" height="24" rx="6"/>
+      <rect x="531" y="188" width="12" height="54" rx="6"/>
+      <rect x="555" y="176" width="12" height="78" rx="6"/>
+      <rect x="579" y="192" width="12" height="46" rx="6"/>
+      <rect x="603" y="205" width="12" height="20" rx="6"/>
+    </g>
+  </g>
+
+  <!-- sparkle -->
+  <path filter="url(#softglow)" d="M672 360 C 678 398 688 408 726 414 C 688 420 678 430 672 468 C 666 430 656 420 618 414 C 656 408 666 398 672 360 Z" fill="#F2C55C"/>
+
+  <!-- record button -->
+  <g filter="url(#glow)">
+    <circle cx="560" cy="570" r="112" fill="#E8643F"/>
+  </g>
+  <circle cx="560" cy="570" r="112" fill="none" stroke="#1D1613" stroke-width="5"/>
+  <circle cx="560" cy="570" r="80" fill="#1D1613"/>
+  <circle cx="560" cy="570" r="40" fill="#F0503C"/>
+  <circle cx="545" cy="556" r="10" fill="#FF8A73" opacity="0.7"/>
+  </g>
+</svg>
