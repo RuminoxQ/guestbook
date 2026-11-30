@@ -7,15 +7,16 @@
 <title>Your guestbook message</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Cpath d=%22M12 20c-5-4-8-6.6-8-10a4.2 4.2 0 0 1 8-1.8A4.2 4.2 0 0 1 20 10c0 3.4-3 6-8 10z%22 fill=%22%23A8473C%22/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600;1,700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600;1,700&family=DM+Sans:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 <script src="config.js"></script>
+<script>document.documentElement.dataset.theme = (window.GUESTBOOK_CONFIG.theme || "corporate");</script>
 </head>
 <body class="page">
 <main class="copy-wrap">
   <div>
     <p class="eyebrow"><span id="eventName"></span> · Guestbook</p>
-    <h1 class="title" style="font-size:34px">Your message for <em id="names"></em></h1>
+    <h1 class="title">Your message for <span id="names"></span></h1>
   </div>
   <section class="frame">
     <div class="stage" id="stage">
@@ -36,8 +37,8 @@
 (() => {
   const C = window.GUESTBOOK_CONFIG, p = new URLSearchParams(location.search);
   const $ = (s) => document.querySelector(s);
-  document.documentElement.style.setProperty('--accent', C.accent);
-  $('#eventName').textContent = C.eventName; $('#names').textContent = C.names;
+  if (C.accent) document.documentElement.style.setProperty('--accent', C.accent);
+  $('#eventName').textContent = C.eventName; $('#names').textContent = C.audience || 'the hosts';
   $('#date').textContent = C.eventDate || '';
   const id = (p.get('i') || '').replace(/[^\w-]/g, ''), rt = p.get('r') === 'image' ? 'image' : 'video', ext = (p.get('f') || '').replace(/[^\w]/g, ''), kind = p.get('k') || (rt === 'image' ? 'photo' : 'video'), name = (p.get('n') || '').slice(0, 60);
   if (name) $('#caption').textContent = 'From ' + name;

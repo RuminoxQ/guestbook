@@ -1,6 +1,8 @@
 # Audio & video guestbook
 
-A browser-based guestbook for events. Guests record a **video & audio message**, an **audio-only message** or a **photo** on a kiosk, tablet or laptop — or on their own phone by scanning a QR code.
+A browser-based **video guestbook** for any kind of event — conferences, parties, weddings. Guests record a short video message (camera + microphone) on a kiosk, tablet or laptop, or on their own phone by scanning a QR code.
+
+**Event types (themes):** `corporate` (clean, logo lower third, feedback questions), `party` (bright and playful, sticker banner, fun questions), `wedding` (warm and elegant, names and date), `custom` (neutral). Each sets the look, wording, question cards and what is saved into every video.
 
 - **Guestbook:** `https://ruminoxq.github.io/guestbook/`
 - **Remote guests (own phone):** `https://ruminoxq.github.io/guestbook/?remote=1` (the QR code on the start screen)
@@ -9,7 +11,7 @@ A browser-based guestbook for events. Guests record a **video & audio message**,
 
 ## Before the event
 
-1. Edit **`config.js`** on GitHub: event name, names for the overlay, date, accent colour and prompt questions. These apply to every device, including guests’ phones.
+1. Edit **`config.js`** on GitHub: `theme`, event name, who messages are for (`audience`), subtitle, date, brand colour, optional `logoUrl` and questions. These apply to every device, including guests’ phones. (Staff can also change them per device in **Staff panel → Event type / Event details / Branding**; a logo uploaded there stays on that device only.)
 2. On each guestbook device, open the guestbook, tap **Record video & audio** once and choose **Allow** for the camera and microphone. In Chrome/Edge also set Camera and Microphone to **Allow** in the site settings; on iPad, Settings → Apps → Safari → Camera / Microphone → Allow.
 3. Open the **Staff panel**: press and hold the **top-left corner** of the screen for 3 seconds, then enter the PIN (default `2580` — change it straight away under Kiosk & security; each device keeps its own PIN).
 4. In the Staff panel, run the **Device check** (camera, microphone, speaker, storage, internet, test upload).
@@ -25,7 +27,7 @@ Open the **host gallery**, enter the gallery code (the part after `guestbook-` i
 
 ## Staff settings (per device)
 
-Time limit, time-left reminder, video quality (Saver / Standard / High), countdown sounds, host messages, voice guide, prompt cards, branded overlay, kiosk mode, idle timeout, thank-you time and PIN. Settings are stored in that device’s browser.
+Event type, event details, logo, brand colour, questions, time limit, time-left reminder, video quality (Saver / Standard / High), countdown sounds, host messages, voice guide, overlay on/off, kiosk mode, idle timeout, thank-you time and PIN. Settings are stored in that device’s browser.
 
 ## 24-hour clean-up
 
@@ -42,6 +44,7 @@ Repository secrets `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, `CLOUDINARY_AP
 | `gallery.html`, `gallery.js` | Host gallery |
 | `copy.html` | Page guests open from their QR code |
 | `config.js` | Shared event settings |
+| `themes.js` | Event types: wording, colours and question packs |
 | `styles.css` | Shared styles |
 | `assets/audio/` | Opening and closing host messages |
 | `vendor/` | QR code (qrcode-generator, MIT) and zip (JSZip, MIT) libraries |

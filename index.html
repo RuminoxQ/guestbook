@@ -3,34 +3,36 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#FBF6F0">
 <title>Guestbook</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Cpath d=%22M12 20c-5-4-8-6.6-8-10a4.2 4.2 0 0 1 8-1.8A4.2 4.2 0 0 1 20 10c0 3.4-3 6-8 10z%22 fill=%22%23A8473C%22/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Crect x=%223%22 y=%226%22 width=%2212%22 height=%2212%22 rx=%222.5%22 fill=%22%232459D6%22/%3E%3Cpath d=%22M15 10l5-3v10l-5-3z%22 fill=%22%232459D6%22/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600;1,700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600;1,700&family=DM+Sans:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 <script src="config.js"></script>
+<script src="themes.js"></script>
 <script src="vendor/qrcode.js"></script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
     <symbol id="i-video" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 10l5-3v10l-5-3"/><rect x="3" y="6" width="12" height="12" rx="2.5"/></symbol>
-    <symbol id="i-mic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0"/><path d="M12 18v3"/></symbol>
-    <symbol id="i-camera" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></symbol>
-    <symbol id="i-heart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20c-5-4-8-6.6-8-10a4.2 4.2 0 0 1 8-1.8A4.2 4.2 0 0 1 20 10c0 3.4-3 6-8 10z"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
     <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
     <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2"/><path d="M10 2h4"/></symbol>
     <symbol id="i-speaker" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/><path d="M19 6a8.5 8.5 0 0 1 0 12"/></symbol>
     <symbol id="i-text" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18l5-12 5 12M4.7 14h6.6"/><path d="M14 18l3.5-8 3.5 8M15.2 15.5h4.6"/></symbol>
     <symbol id="i-refresh" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4h4"/></symbol>
+    <symbol id="i-dice" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="4"/><circle cx="9" cy="9" r="1.2" fill="currentColor"/><circle cx="15" cy="15" r="1.2" fill="currentColor"/><circle cx="15" cy="9" r="1.2" fill="currentColor"/><circle cx="9" cy="15" r="1.2" fill="currentColor"/></symbol>
     <symbol id="i-cloud" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18a4.5 4.5 0 0 1-.6-9 6 6 0 0 1 11.4 1.5A3.8 3.8 0 0 1 17.5 18z"/><path d="M9.5 13.5l2 2 3.5-3.5"/></symbol>
     <symbol id="i-wifioff" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3l18 18"/><path d="M8.5 16.5a5 5 0 0 1 7 0"/><path d="M5 12.5a10 10 0 0 1 4-2.3M19 12.5a10 10 0 0 0-3-1.9"/><path d="M2 8.8a15 15 0 0 1 4.5-2.6M22 8.8A15 15 0 0 0 11 5"/><path d="M12 20h.01"/></symbol>
     <symbol id="i-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18a4.5 4.5 0 0 1-.6-9 6 6 0 0 1 11.4 1.5A3.8 3.8 0 0 1 17.5 18z"/><path d="M12 15.5v-5M10 12.5l2-2 2 2"/></symbol>
     <symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
     <symbol id="i-del" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h11v12H9l-6-6z"/><path d="M12.5 9.5l5 5M17.5 9.5l-5 5"/></symbol>
     <symbol id="i-alert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.5v.01"/></symbol>
-    <symbol id="i-wave" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 12h2M7 8v8M11 5v14M15 9v6M19 7v10M21 12h0"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24" fill="currentColor" stroke="#1B1030" stroke-width="1.4" stroke-linejoin="round"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20c-5-4-8-6.6-8-10a4.2 4.2 0 0 1 8-1.8A4.2 4.2 0 0 1 20 10c0 3.4-3 6-8 10z"/></symbol>
+    <symbol id="i-sliders" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></symbol>
+    <symbol id="i-person" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width=".6"><circle cx="12" cy="9" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
   </defs>
 </svg>
 
@@ -39,35 +41,27 @@
 <main class="app" id="app">
   <section class="frame" aria-label="Camera">
     <div class="stage" id="stage">
+      <div class="placeholder-person" aria-hidden="true"><svg viewBox="0 0 24 24" style="color:rgba(255,255,255,.1)"><use href="#i-person"/></svg></div>
       <video class="live mirror" id="live" muted playsinline autoplay aria-label="Live camera preview" hidden></video>
       <video class="playback" id="playVideo" controls playsinline hidden aria-label="Your recorded message"></video>
-      <img class="playback" id="playPhoto" alt="Your photo" hidden>
-      <div class="photo-frame" id="photoFrame" hidden></div>
-      <div class="brand-preview" id="brandPreview" hidden><svg width="16" height="16" style="color:var(--gold)"><use href="#i-heart"/></svg><b data-bind="names"></b><span data-bind="date"></span></div>
 
-      <div class="layer hero" data-show="welcome">
-        <svg aria-hidden="true" width="120" height="28" viewBox="0 0 120 28" fill="none" stroke="var(--accent)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14h40"/><path d="M76 14h40"/><path d="M60 22c-6-5-10-8-10-12a5 5 0 0 1 10-1 5 5 0 0 1 10 1c0 4-4 7-10 12z"/></svg>
-        <h2>Say hello,<br>leave a memory</h2>
-        <p>A video, a voice note or a photo</p>
+      <div class="layer" data-show="welcome" id="heroLayer">
+        <div class="hero-card" id="heroCard"></div>
+        <p class="stage-text" id="stageText"></p>
       </div>
+      <div class="chip-ready" id="chipReady" hidden><i></i>Camera ready</div>
+      <div class="sticker" id="sticker" data-show="welcome ready">YOU’RE ON CAMERA!</div>
 
-      <div class="layer audio-viz" id="audioViz" hidden>
-        <div class="ring" id="ring"><svg width="64" height="64" style="color:#F4DED6"><use href="#i-mic"/></svg></div>
-        <p>Audio only · <span id="micLabel">microphone</span></p>
-      </div>
-
-      <div class="layer" id="playAudioWrap" hidden>
-        <svg width="56" height="56" style="color:#F4DED6"><use href="#i-wave"/></svg>
-        <audio id="playAudio" controls style="width:100%;max-width:440px" aria-label="Your recorded message"></audio>
-      </div>
+      <div class="lower-third" id="ovLower" hidden><div class="bar"></div><div class="body"><img id="ovLogo" alt="" hidden><div style="min-width:0"><b data-bind="eventName"></b><span data-bind="subtitle"></span></div></div></div>
+      <div class="banner" id="ovBanner" hidden><svg width="20" height="20"><use href="#i-star"/></svg><span data-bind="eventName"></span><svg width="20" height="20"><use href="#i-star"/></svg></div>
+      <div class="names-pill" id="ovNames" hidden><svg width="16" height="16" style="color:#E9B872"><use href="#i-heart"/></svg><b data-bind="eventName"></b><span data-bind="date"></span></div>
 
       <div class="layer thanks-layer" data-show="thanks">
-        <div class="heart-dot"><svg width="30" height="30"><use href="#i-heart"/></svg></div>
-        <h2 id="thanksTitle">Thank you!</h2>
-        <div class="qr-card" id="copyQrCard">
+        <div class="done-dot"><svg width="32" height="32"><use href="#i-check"/></svg></div>
+        <h2 id="thanksStage"></h2>
+        <div class="qr-card">
           <div class="qr" id="copyQr" role="img" aria-label="QR code to get your copy"></div>
-          <b>Scan for your copy</b>
-          <span>Opens on your phone · no app needed</span>
+          <div><b>Get your copy</b><span>Scan with your phone camera to watch or download. The link works for 24 hours.</span></div>
         </div>
       </div>
 
@@ -83,11 +77,10 @@
       </div>
 
       <div class="countdown" id="countdown" aria-live="assertive" hidden></div>
-      <div class="pill" id="introPill" hidden><svg width="18" height="18" style="color:var(--accent)"><use href="#i-speaker"/></svg>A message from the hosts</div>
+      <div class="pill light" id="introPill" hidden><svg width="18" height="18" style="color:var(--accent)"><use href="#i-speaker"/></svg>A message from <span data-bind="audience"></span></div>
       <div class="pill" id="recPill" hidden><span class="rec-dot" aria-hidden="true"></span><span id="recPillText">REC 0:00</span></div>
-      <div class="warn-banner" id="warnBanner" role="status" hidden><svg width="20" height="20" style="color:var(--gold)"><use href="#i-clock"/></svg><span id="warnText"></span></div>
+      <div class="warn-banner" id="warnBanner" role="status" hidden><svg width="18" height="18"><use href="#i-clock"/></svg><span id="warnText"></span></div>
       <div class="final-num" id="finalNum" aria-hidden="true" hidden></div>
-      <div class="flash" id="flash"></div>
     </div>
     <div class="caption"><span class="who" id="caption">A note for the hosts</span><span class="when" data-bind="date"></span></div>
   </section>
@@ -95,115 +88,100 @@
   <section class="panel" aria-label="Controls">
     <div class="panel-inner">
       <div class="toprow">
-        <ol class="steps" id="steps" aria-label="Steps"><li><span>1</span><b>Choose</b></li><li><span>2</span><b>Record</b></li><li><span>3</span><b>Save</b></li></ol>
-        <div class="iconbtns" data-show="welcome setup photo">
+        <div class="logo" id="logoBox"><img id="logoImg" alt="" hidden><span class="ph" id="logoPh">[YOUR LOGO]</span></div>
+        <span class="badge" id="badge" hidden></span>
+        <div class="iconbtns">
           <button type="button" class="iconbtn" id="bigBtn" aria-pressed="false" aria-label="Larger text and high contrast"><svg width="20" height="20"><use href="#i-text"/></svg></button>
           <button type="button" class="iconbtn" id="voiceBtn" aria-pressed="false" aria-label="Voice guide"><svg width="20" height="20"><use href="#i-speaker"/></svg></button>
         </div>
       </div>
 
+      <div class="steps" id="steps" aria-label="Progress" data-show="ready intro countdown recording review thanks"><div>Get ready</div><div>Record</div><div>Review</div><div>Done</div></div>
+
       <div>
-        <p class="eyebrow"><span data-bind="eventName"></span> · Guestbook</p>
-        <h1 class="title" id="title">Leave us a <em>little</em> love note</h1>
+        <p class="eyebrow" id="eyebrow"></p>
+        <h1 class="title" id="title"></h1>
       </div>
 
       <!-- Welcome -->
-      <div class="stack" data-show="welcome">
-        <button type="button" class="btn" id="chooseBoth"><svg width="22" height="22"><use href="#i-video"/></svg>Record video &amp; audio</button>
-        <div class="grid2">
-          <button type="button" class="btn secondary" id="chooseAudio"><svg width="20" height="20"><use href="#i-mic"/></svg>Audio only</button>
-          <button type="button" class="btn secondary" id="choosePhoto"><svg width="20" height="20"><use href="#i-camera"/></svg>Take a photo</button>
-        </div>
-        <div class="consent">
-          <p class="small" style="color:var(--ink);font-size:14px">Your message will be shared with the hosts.</p>
-          <label><input type="checkbox" id="consentShare">They may also show it at the event or post it online</label>
-        </div>
-        <div class="qrcard-start" id="remoteQrCard">
-          <div class="qr" id="remoteQr" role="img" aria-label="QR code to record from your own phone"></div>
-          <div><b style="display:block">Not at the event?</b><span class="small" style="font-size:14px">Scan to record from your own phone</span></div>
-        </div>
+      <p class="lead hide-portrait" id="lead" data-show="welcome"></p>
+      <button type="button" class="cta" id="ctaBtn" data-show="welcome"><span class="ic"><svg width="28" height="28"><use href="#i-video"/></svg></span><span class="t"><b id="ctaText"></b><small id="ctaSub"></small></span><svg class="arrow" width="24" height="24"><use href="#i-arrow"/></svg></button>
+      <div class="chips" id="chips" data-show="welcome"></div>
+      <ol class="howto" data-show="welcome" aria-label="How it works">
+        <li><span>1</span><div><b>Record</b><small>A question card helps if you get stuck</small></div></li>
+        <li><span>2</span><div><b>Review</b><small>Watch it back, add your name if you like</small></div></li>
+        <li><span>3</span><div><b>Take a copy</b><small>Scan a QR code to download it</small></div></li>
+      </ol>
+      <div class="grow stack" data-show="welcome">
+        <div class="remote-card" id="remoteCard"><div class="qr" id="remoteQr" role="img" aria-label="QR code to record from your own phone"></div><div><b id="remoteTitle"></b><span id="remoteText"></span></div></div>
+        <p class="small" id="shareNote"></p>
       </div>
 
-      <!-- Setup (video & audio / audio only) -->
-      <div class="stack" data-show="setup">
-        <div class="seg" role="group" aria-label="Recording type">
-          <button type="button" data-mode-btn="both">Video &amp; audio</button>
-          <button type="button" data-mode-btn="audio">Audio only</button>
-          <button type="button" data-mode-btn="photo">Photo</button>
-        </div>
-        <label class="field" data-need="video">Camera<select id="camSel"></select></label>
-        <label class="field" data-need="audio">Microphone<select id="micSel"></select></label>
-        <div class="meter" data-need="audio" aria-hidden="true"></div>
-        <label class="field">Your name (optional)<input type="text" id="guestName" placeholder="e.g. Aunt Mei" autocomplete="off" maxlength="60"></label>
+      <!-- Get ready -->
+      <div class="stack" data-show="ready">
+        <p class="lead">Check you’re in the picture, then press record. There’s a 3-second countdown.</p>
+        <div class="meter" aria-hidden="true"></div>
+        <details class="devices">
+          <summary><svg width="18" height="18"><use href="#i-sliders"/></svg>Camera &amp; microphone</summary>
+          <div class="stack">
+            <label class="field">Camera<select id="camSel"></select></label>
+            <label class="field">Microphone<select id="micSel"></select></label>
+          </div>
+        </details>
+      </div>
+      <div class="grow stack" data-show="ready">
         <button type="button" class="btn" id="startBtn" disabled><span aria-hidden="true" style="width:14px;height:14px;border-radius:50%;background:#fff"></span>Start recording</button>
         <div class="toprow"><button type="button" class="btn ghost" data-act="reset">← Back</button><span class="small" id="limitHint"></span></div>
       </div>
 
-      <!-- Photo -->
-      <div class="stack" data-show="photo">
-        <div class="seg" role="group" aria-label="Recording type">
-          <button type="button" data-mode-btn="both">Video &amp; audio</button>
-          <button type="button" data-mode-btn="audio">Audio only</button>
-          <button type="button" data-mode-btn="photo">Photo</button>
-        </div>
-        <p class="lead">We’ll count down from 3 and take your photo with the event frame.</p>
-        <label class="field">Camera<select id="camSel2"></select></label>
-        <div><span class="small" style="font-weight:600">Frame</span>
-          <div class="frames" style="margin-top:6px">
-            <button type="button" data-frame="classic"><span class="pv classic"></span>Classic</button>
-            <button type="button" data-frame="floral"><span class="pv floral"></span>Floral</button>
-            <button type="button" data-frame="none"><span class="pv"></span>None</button>
-          </div>
-        </div>
-        <label class="field">Your name (optional)<input type="text" id="guestName2" placeholder="e.g. Aunt Mei" autocomplete="off" maxlength="60"></label>
-        <div class="shutter-row">
-          <button type="button" class="shutter" id="shutterBtn" aria-label="Take photo" disabled><svg width="34" height="34"><use href="#i-camera"/></svg></button>
-          <div><b style="display:block">Tap to take photo</b><span class="small" style="font-size:14px">You can retake it before saving</span></div>
-        </div>
-        <button type="button" class="btn ghost" data-act="reset">← Back</button>
-      </div>
-
       <!-- Host message -->
       <div class="stack" data-show="intro">
-        <p class="lead" style="color:var(--ink);font-size:17px">Listen to a quick message from the hosts. Recording starts right after.</p>
+        <p class="lead" style="color:var(--ink);font-size:17px">Listen to a quick message from <span data-bind="audience"></span>. Recording starts right after.</p>
         <button type="button" class="btn secondary" id="skipIntro">Skip to countdown</button>
         <button type="button" class="btn ghost" data-act="cancel">Cancel</button>
       </div>
 
       <!-- Countdown -->
       <div class="stack" data-show="countdown">
-        <p style="margin:0;font-family:var(--serif);font-style:italic;font-weight:600;font-size:28px;line-height:1.2" id="countdownText">Get ready… look at the camera and smile.</p>
+        <p class="lead" style="color:var(--ink);font-size:20px">Get ready… look at the camera and smile.</p>
         <button type="button" class="btn secondary" data-act="cancel">Cancel</button>
       </div>
 
       <!-- Recording -->
       <div class="stack" data-show="recording">
-        <div class="timer-row"><span class="timer" id="timer">0:00</span><span class="small remaining" id="remaining" style="font-size:14px;font-weight:600"></span></div>
+        <div class="timer-row"><span class="timer" id="timer">0:00</span><span class="remaining" id="remaining"></span></div>
         <div class="progress" id="progress"><div></div></div>
-        <div class="meter" data-need="audio" aria-hidden="true"></div>
-        <div class="prompt" id="promptCard">
-          <span class="eyebrow" style="letter-spacing:.14em">Need an idea?</span>
-          <p class="q" id="promptText"></p>
-          <div class="row"><div class="dots" id="promptDots" aria-hidden="true"></div><button type="button" class="btn secondary sm" id="nextPrompt"><svg width="18" height="18"><use href="#i-refresh"/></svg>Another question</button></div>
-        </div>
-        <button type="button" class="btn dark" id="stopBtn"><span aria-hidden="true" style="width:14px;height:14px;border-radius:3px;background:#E8695C"></span>Stop recording</button>
       </div>
+      <div class="prompt" id="promptCard" data-show="recording">
+        <div class="row"><span class="lab" id="promptLab">Need an idea?</span><button type="button" class="btn secondary sm" id="nextPrompt"><svg width="18" height="18"><use href="#i-dice"/></svg><span id="nextLabel">Next</span></button></div>
+        <p class="q" id="promptText"></p>
+      </div>
+      <div class="meter" data-show="recording" aria-hidden="true"></div>
+      <div class="grow" data-show="recording"><button type="button" class="btn dark" id="stopBtn" style="width:100%"><span aria-hidden="true" style="width:13px;height:13px;border-radius:2px;background:#F87171"></span>Stop recording</button></div>
 
       <!-- Review -->
+      <p class="lead" data-show="review">Play it back, add your details if you like, then send it.</p>
       <div class="stack" data-show="review">
-        <p class="lead" id="reviewText">Play it back. Happy with it? Add it to the guestbook.</p>
-        <button type="button" class="btn" id="saveBtn"><svg width="22" height="22"><use href="#i-check"/></svg>Save to guestbook</button>
-        <button type="button" class="btn secondary" id="againBtn"><svg width="18" height="18"><use href="#i-refresh"/></svg><span id="againLabel">Record again</span></button>
-        <button type="button" class="btn ghost" data-act="reset">Discard and start over</button>
+        <label class="field">Your name<input type="text" id="guestName" placeholder="Optional" autocomplete="off" maxlength="60"></label>
+        <label class="field" id="teamField">Company or team<input type="text" id="guestTeam" placeholder="Optional" autocomplete="off" maxlength="60"></label>
+        <label class="check"><input type="checkbox" id="consentShare"><span><span id="consentText"></span><small id="consentHint"></small></span></label>
+      </div>
+      <div class="grow stack" data-show="review">
+        <button type="button" class="btn" id="saveBtn"><svg width="20" height="20"><use href="#i-check"/></svg>Send message</button>
+        <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px">
+          <button type="button" class="btn secondary sm" id="againBtn"><svg width="18" height="18"><use href="#i-refresh"/></svg>Re-record</button>
+          <button type="button" class="btn ghost" data-act="reset">Discard</button>
+        </div>
         <span class="small" id="reviewMeta"></span>
       </div>
 
       <!-- Thanks -->
       <div class="stack" data-show="thanks">
-        <div class="status-card" id="uploadCard"><div class="ic"><svg width="22" height="22" id="uploadIcon"><use href="#i-up"/></svg></div><div><b id="uploadTitle">Saving…</b><span id="uploadText"></span></div></div>
-        <p class="small" style="font-size:14px">Point your phone camera at the code to watch or download your message. The link works for 24 hours.</p>
+        <div class="status-card" id="uploadCard"><div class="ic"><svg width="24" height="24"><use id="uploadIcon" href="#i-up"/></svg></div><div><b id="uploadTitle">Saving…</b><span id="uploadText"></span></div></div>
+      </div>
+      <div class="grow stack" data-show="thanks">
         <button type="button" class="btn" data-act="reset">Done</button>
-        <div class="ring-text"><svg width="20" height="20" style="color:var(--accent)"><use href="#i-clock"/></svg><span id="backIn"></span></div>
+        <div class="ring-text"><svg width="18" height="18" style="color:var(--accent)"><use href="#i-clock"/></svg><span id="backIn"></span></div>
       </div>
     </div>
   </section>
@@ -212,7 +190,7 @@
 <!-- Staff PIN -->
 <div class="overlay" id="pinLayer" hidden>
   <div class="pin-card" role="dialog" aria-modal="true" aria-label="Staff PIN">
-    <div class="heart-dot" style="background:var(--blush);color:var(--accent);width:56px;height:56px"><svg width="26" height="26"><use href="#i-lock"/></svg></div>
+    <div class="done-dot" style="background:#EEF3FF;color:#2459D6;width:56px;height:56px;display:flex"><svg width="26" height="26"><use href="#i-lock"/></svg></div>
     <h2>Staff only</h2>
     <p class="small" style="font-size:15px;margin-top:-6px">Enter the 4-digit PIN</p>
     <div class="pin-dots" id="pinDots"><i></i><i></i><i></i><i></i></div>
@@ -221,7 +199,7 @@
       <button type="button">4</button><button type="button">5</button><button type="button">6</button>
       <button type="button">7</button><button type="button">8</button><button type="button">9</button>
       <button type="button" class="plain" data-key="cancel">Cancel</button><button type="button">0</button>
-      <button type="button" class="plain" data-key="del" aria-label="Delete digit"><svg width="26" height="26" style="color:var(--ink)"><use href="#i-del"/></svg></button>
+      <button type="button" class="plain" data-key="del" aria-label="Delete digit"><svg width="26" height="26" style="color:#0F172A"><use href="#i-del"/></svg></button>
     </div>
   </div>
 </div>
@@ -230,58 +208,70 @@
 <div class="overlay full" id="staffLayer" hidden>
   <div class="wrap">
     <div class="head">
-      <div><p class="eyebrow"><span data-bind="eventName"></span> · Guestbook</p><h1 class="title">Staff panel</h1></div>
+      <div><p class="eyebrow" style="color:#2459D6">Staff · <span data-bind="eventName"></span></p><h1 class="title">Staff panel</h1></div>
       <div class="actions">
         <button type="button" class="btn secondary sm" id="openCheck">Device check</button>
         <a class="btn secondary sm" href="gallery.html" target="_blank" rel="noopener">Host gallery</a>
-        <button type="button" class="btn sm" id="closeStaff">Back to guestbook</button>
+        <button type="button" class="btn sm" id="closeStaff" style="background:#2459D6;color:#fff">Back to guestbook</button>
       </div>
     </div>
     <div class="stats">
-      <div class="stat"><div class="ic"><svg width="22" height="22"><use href="#i-heart"/></svg></div><div><b id="statToday">0</b><span>messages on this device today</span></div></div>
+      <div class="stat"><div class="ic"><svg width="22" height="22"><use href="#i-video"/></svg></div><div><b id="statToday">0</b><span>videos on this device today</span></div></div>
       <div class="stat" id="statQueueBox"><div class="ic"><svg width="22" height="22"><use href="#i-up"/></svg></div><div><b id="statQueue">0</b><span id="statQueueLabel">waiting to upload</span></div></div>
       <div class="stat" id="statStoreBox"><div class="ic"><svg width="22" height="22"><use href="#i-cloud"/></svg></div><div><b id="statStore">–</b><span id="statStoreLabel">free on this device</span></div></div>
       <div class="stat" id="statNetBox"><div class="ic"><svg width="22" height="22"><use id="statNetIcon" href="#i-wifioff"/></svg></div><div><b id="statNet">–</b><span>internet connection</span></div></div>
     </div>
-    <div class="notice warn" id="lowStorage" hidden><svg width="18" height="18"><use href="#i-alert"/></svg>Storage is running low on this device. Switch to Saver quality and make sure waiting messages upload.</div>
-    <div class="notice dark"><svg width="18" height="18" style="color:var(--gold)"><use href="#i-clock"/></svg>Uploaded messages are deleted automatically 24 hours after upload. Download them from the host gallery to keep them.</div>
+    <div class="notice warn" id="lowStorage" hidden><svg width="18" height="18"><use href="#i-alert"/></svg>Storage is running low on this device. Switch to Saver quality and make sure waiting videos upload.</div>
+    <div class="notice dark"><svg width="18" height="18" style="color:#FCD34D"><use href="#i-clock"/></svg>Uploaded videos are deleted automatically 24 hours after upload. Download them from the host gallery to keep them.</div>
 
     <div class="cards">
+      <div class="card wide">
+        <h2>Event type</h2>
+        <p class="small">Sets the look, wording and questions on this device. To set it for every device, including guests’ phones, change <b>theme</b> in config.js on GitHub.</p>
+        <div class="themes" id="themeCards"></div>
+      </div>
       <div class="card">
-        <h2>Event &amp; branding</h2>
-        <p class="small">These change this device only. To change them for every device, including guests’ phones, edit <b>config.js</b> on GitHub.</p>
+        <h2>Event details</h2>
         <label class="field">Event name<input type="text" data-set="eventName"></label>
-        <div class="grid2"><label class="field">Names on the overlay<input type="text" data-set="names"></label><label class="field">Date<input type="text" data-set="eventDate" placeholder="Today"></label></div>
-        <div><span class="small" style="font-weight:600">Accent colour</span><div class="swatches" id="swatches" style="margin-top:8px"></div></div>
-        <button type="button" class="toggle" data-toggle="overlay"><span>Branded overlay on videos &amp; photos</span><span class="track"></span></button>
+        <label class="field">Messages are for<input type="text" data-set="audience" placeholder="e.g. the team, Mei, the couple"></label>
+        <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px"><label class="field">Subtitle on videos<input type="text" data-set="subtitle" placeholder="Session, venue or hashtag"></label><label class="field">Date<input type="text" data-set="eventDate" placeholder="Today"></label></div>
+        <button type="button" class="toggle" data-toggle="overlay"><span>Save event name and logo into videos<small>Lower third, sticker banner or names, depending on the event type</small></span><span class="track"></span></button>
+      </div>
+      <div class="card">
+        <h2>Branding</h2>
+        <div class="stack" style="gap:8px"><span class="small" style="font-weight:600;color:#0F172A">Logo</span>
+          <div class="logo-drop"><img id="logoPreview" alt="Current logo" hidden><div><b style="display:block;font-size:14px">PNG or SVG, transparent background</b><span class="small">Kept on this device only</span></div><label class="btn secondary sm" style="cursor:pointer">Choose file<input type="file" id="logoFile" accept="image/png,image/svg+xml,image/jpeg,image/webp" hidden></label><button type="button" class="btn ghost" id="logoClear">Remove</button></div>
+        </div>
+        <div class="stack" style="gap:8px"><span class="small" style="font-weight:600;color:#0F172A">Brand colour</span><div class="swatches" id="swatches"></div></div>
+      </div>
+      <div class="card">
+        <h2>Questions</h2>
+        <button type="button" class="toggle" data-toggle="prompts"><span>Show question cards while recording</span><span class="track"></span></button>
+        <label class="field">One per line · {audience} is replaced with who messages are for<textarea data-set="promptsText"></textarea></label>
+        <button type="button" class="btn secondary sm" id="resetPrompts">Use the event type’s questions</button>
       </div>
       <div class="card">
         <h2>Recording</h2>
-        <div><span class="small" style="font-weight:600">Time limit</span><div class="seg" data-seg="maxSeconds" style="margin-top:6px"></div></div>
-        <div><span class="small" style="font-weight:600">Reminder before the end</span><div class="seg" data-seg="remindAt" style="margin-top:6px"></div></div>
-        <div><span class="small" style="font-weight:600">Video quality</span><div class="seg" data-seg="quality" style="margin-top:6px"></div></div>
+        <div class="stack" style="gap:6px"><span class="small" style="font-weight:600;color:#0F172A">Time limit</span><div class="seg" data-seg="maxSeconds"></div></div>
+        <div class="stack" style="gap:6px"><span class="small" style="font-weight:600;color:#0F172A">Reminder before the end</span><div class="seg" data-seg="remindAt"></div></div>
+        <div class="stack" style="gap:6px"><span class="small" style="font-weight:600;color:#0F172A">Video quality</span><div class="seg" data-seg="quality"></div></div>
         <button type="button" class="toggle" data-toggle="sounds"><span>Countdown sounds</span><span class="track"></span></button>
         <button type="button" class="toggle" data-toggle="hostMessages"><span>Opening &amp; closing host messages</span><span class="track"></span></button>
         <button type="button" class="toggle" data-toggle="voiceGuide"><span>Voice guide on by default</span><span class="track"></span></button>
       </div>
       <div class="card">
-        <h2>Prompt cards</h2>
-        <button type="button" class="toggle" data-toggle="prompts"><span>Show prompt cards while recording</span><span class="track"></span></button>
-        <label class="field">Questions, one per line<textarea data-set="promptsText"></textarea></label>
-      </div>
-      <div class="card">
         <h2>Kiosk &amp; security</h2>
         <button type="button" class="toggle" data-toggle="kiosk"><span>Kiosk mode<small>Full screen, camera kept on, back to start when idle</small></span><span class="track"></span></button>
-        <div><span class="small" style="font-weight:600">Back to the start after no taps for</span><div class="seg" data-seg="idleSeconds" style="margin-top:6px"></div></div>
-        <div><span class="small" style="font-weight:600">Thank-you screen stays up for</span><div class="seg" data-seg="thanksSeconds" style="margin-top:6px"></div></div>
-        <div class="grid2" style="align-items:end"><label class="field">New staff PIN (4 digits)<input type="password" inputmode="numeric" maxlength="4" id="newPin" autocomplete="off"></label><button type="button" class="btn secondary sm" id="savePin">Change PIN</button></div>
+        <div class="stack" style="gap:6px"><span class="small" style="font-weight:600;color:#0F172A">Back to the start after no taps for</span><div class="seg" data-seg="idleSeconds"></div></div>
+        <div class="stack" style="gap:6px"><span class="small" style="font-weight:600;color:#0F172A">Thank-you screen stays up for</span><div class="seg" data-seg="thanksSeconds"></div></div>
+        <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:end"><label class="field">New staff PIN (4 digits)<input type="password" inputmode="numeric" maxlength="4" id="newPin" autocomplete="off"></label><button type="button" class="btn secondary sm" id="savePin">Change PIN</button></div>
         <p class="small" id="pinMsg"></p>
       </div>
       <div class="card">
         <h2>Storage &amp; upload</h2>
-        <p class="small">Every message is saved on this device first, then uploaded. If the Wi-Fi drops, it keeps trying.</p>
+        <p class="small">Every video is saved on this device first, then uploaded. If the Wi-Fi drops, it keeps trying.</p>
         <ul class="queue" id="queueList"></ul>
-        <button type="button" class="btn secondary sm" id="uploadNow"><svg width="18" height="18"><use href="#i-up"/></svg>Upload waiting messages now</button>
+        <button type="button" class="btn secondary sm" id="uploadNow"><svg width="18" height="18"><use href="#i-up"/></svg>Upload waiting videos now</button>
       </div>
     </div>
   </div>
@@ -290,25 +280,23 @@
 <!-- Device check -->
 <div class="overlay full" id="checkLayer" hidden>
   <div class="wrap" style="max-width:760px">
-    <div class="head"><div><p class="eyebrow">Staff panel</p><h1 class="title">Device check</h1></div>
-      <div class="actions"><button type="button" class="btn secondary sm" id="runCheck"><svg width="18" height="18"><use href="#i-refresh"/></svg>Run check again</button><button type="button" class="btn sm" id="closeCheck">Done</button></div></div>
+    <div class="head"><div><p class="eyebrow" style="color:#2459D6">Staff panel</p><h1 class="title">Device check</h1></div>
+      <div class="actions"><button type="button" class="btn secondary sm" id="runCheck"><svg width="18" height="18"><use href="#i-refresh"/></svg>Run check again</button><button type="button" class="btn sm" id="closeCheck" style="background:#2459D6;color:#fff">Done</button></div></div>
     <div class="notice ok" id="checkSummary" role="status">Checking…</div>
     <ul class="checks">
       <li id="ck-camera"><div class="ic">·</div><div><b>Camera</b><small>Checking…</small></div></li>
-      <li id="ck-mic"><div class="ic">·</div><div><b>Microphone</b><small>Say something…</small></div><div class="meter" data-need="audio" style="width:120px" aria-hidden="true"></div></li>
+      <li id="ck-mic"><div class="ic">·</div><div><b>Microphone</b><small>Say something…</small></div><div class="meter" style="width:120px" aria-hidden="true"></div></li>
       <li id="ck-speaker"><div class="ic">·</div><div><b>Speaker</b><small>Play the test sound and check you can hear it</small></div><button type="button" class="btn secondary sm" id="playTest">Play sound</button><button type="button" class="btn secondary sm" id="heardYes">I heard it</button></li>
       <li id="ck-storage"><div class="ic">·</div><div><b>Storage</b><small>Checking…</small></div></li>
       <li id="ck-net"><div class="ic">·</div><div><b>Internet</b><small>Checking…</small></div></li>
-      <li id="ck-upload"><div class="ic">·</div><div><b>Upload to the hosts</b><small>Sends a tiny test image (deleted after 24 hours)</small></div><button type="button" class="btn secondary sm" id="testUpload">Test upload</button></li>
+      <li id="ck-upload"><div class="ic">·</div><div><b>Upload to the host gallery</b><small>Sends a tiny test image (deleted after 24 hours)</small></div><button type="button" class="btn secondary sm" id="testUpload">Test upload</button></li>
       <li id="ck-rec"><div class="ic">·</div><div><b>Recording support</b><small>Checking…</small></div></li>
     </ul>
   </div>
 </div>
 
-<audio id="clip-openV" src="assets/audio/opening_video_message.mp3" preload="auto"></audio>
-<audio id="clip-openA" src="assets/audio/opening_audio_message.mp3" preload="auto"></audio>
-<audio id="clip-closeV" src="assets/audio/closing_video_message.mp3" preload="auto"></audio>
-<audio id="clip-closeA" src="assets/audio/closing_audio_message.mp3" preload="auto"></audio>
+<audio id="clip-open" src="assets/audio/opening_video_message.mp3" preload="auto"></audio>
+<audio id="clip-close" src="assets/audio/closing_video_message.mp3" preload="auto"></audio>
 
 <script src="app.js"></script>
 </body>

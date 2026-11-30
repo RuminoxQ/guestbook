@@ -5,7 +5,7 @@
   const KEY = 'guestbook.galleryCode';
   const DAY = 24 * 3600 * 1000;
   let items = [], filter = 'all', code = '';
-  document.documentElement.style.setProperty('--accent', C.accent);
+  if (C.accent) document.documentElement.style.setProperty('--accent', C.accent);
   $('#eventName').textContent = C.eventName;
 
   const tagFor = (c) => (c.startsWith('guestbook-') ? c : 'guestbook-' + c).trim();
@@ -29,7 +29,7 @@
       const ctx = (x.context && x.context.custom) || {};
       const kind = ctx.kind || (x.rt === 'image' ? 'photo' : (x.width ? 'video' : 'audio'));
       return {
-        id: x.public_id, rt: x.rt, format: x.format, kind, guest: ctx.guest || '', duration: ctx.duration || '', consent: ctx.consent_share === 'yes',
+        id: x.public_id, rt: x.rt, format: x.format, kind, guest: ctx.guest || '', team: ctx.team || '', duration: ctx.duration || '', consent: ctx.consent_share === 'yes',
         created: Date.parse(x.created_at), bytes: x.bytes || 0, w: x.width || 0,
         url: 'https://res.cloudinary.com/' + C.cloudName + '/' + x.rt + '/upload/v' + x.version + '/' + x.public_id + '.' + x.format,
       };
@@ -47,13 +47,15 @@
 
   function visible() {
     const q = $('#search').value.trim().toLowerCase();
-    return items.filter((x) => (filter === 'all' || x.kind === filter) && (!q || x.guest.toLowerCase().includes(q)))
+    return items.filter((x) => (filter === 'all' || x.kind === filter) && (!q || (x.guest + ' ' + x.team).toLowerCase().includes(q)))
       .sort((a, b) => ($('#sort').value === 'old' ? a.created - b.created : b.created - a.created));
   }
 
   function render() {
     const n = { video: 0, audio: 0, photo: 0 }; items.forEach((x) => { n[x.kind] = (n[x.kind] || 0) + 1; });
-    $('#counts').textContent = items.length + ' message' + (items.length === 1 ? '' : 's') + ' · ' + n.video + ' video' + (n.video === 1 ? '' : 's') + ' · ' + n.audio + ' voice note' + (n.audio === 1 ? '' : 's') + ' · ' + n.photo + ' photo' + (n.photo === 1 ? '' : 's');
+    const kinds = Object.keys(n).filter((k) => n[k]);
+    $('#counts').textContent = items.length + ' message' + (items.length === 1 ? '' : 's') + (kinds.length > 1 ? ' · ' + n.video + ' video' + (n.video === 1 ? '' : 's') + (n.audio ? ' · ' + n.audio + ' voice note' + (n.audio === 1 ? '' : 's') : '') + (n.photo ? ' · ' + n.photo + ' photo' + (n.photo === 1 ? '' : 's') : '') : '');
+    $('#filters').hidden = kinds.length < 2;
     const oldest = items.reduce((m, x) => Math.min(m, x.created), Infinity);
     $('#oldest').textContent = isFinite(oldest) ? 'Oldest: ' + leftLabel(oldest).toLowerCase() : '';
     const fl = [['all', 'All · ' + items.length], ['video', 'Video · ' + n.video], ['audio', 'Audio · ' + n.audio], ['photo', 'Photos · ' + n.photo]];
@@ -73,7 +75,7 @@
       const body = document.createElement('div'); body.className = 'body';
       const when = new Date(it.created).toLocaleString([], { weekday: 'short', hour: 'numeric', minute: '2-digit' });
       body.innerHTML = '<div><div class="name"></div><div class="meta"></div></div><div class="row"><span class="meta"></span></div>';
-      body.querySelector('.name').textContent = it.guest || 'Unnamed guest';
+      body.querySelector('.name').textContent = (it.guest || 'Unnamed guest') + (it.team ? ' · ' + it.team : '');
       body.querySelector('.meta').textContent = when + ' · ' + (it.kind === 'photo' ? 'Photo' : it.kind === 'audio' ? 'Audio' : 'Video') + (fmtDur(it.duration) ? ' · ' + fmtDur(it.duration) : '') + (it.bytes ? ' · ' + sizeLabel(it.bytes) : '');
       body.querySelector('.row .meta').textContent = it.consent ? 'OK to share publicly' : 'Hosts only';
       const dl = document.createElement('button'); dl.type = 'button'; dl.className = 'btn secondary sm'; dl.textContent = 'Download';
