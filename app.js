@@ -154,21 +154,6 @@
     const p = el.play(); if (p && p.catch) p.catch(end);
   };
 
-  // ---------- Voice guide ----------
-  let voiceOn = !!S.voiceGuide;
-  const LINES = {
-    welcome: () => 'Welcome. Tap the big button to record a video message for ' + S.audience + '.',
-    ready: () => 'Check you are in the picture, then tap Start recording. There is a three second countdown.',
-    intro: () => 'Here is a message from ' + S.audience + '. Recording starts right after.',
-    countdown: () => 'Get ready.',
-    review: () => 'Play it back. Add your name if you like, then tap Send message.',
-    thanks: () => 'Thank you. Your message is saved. Scan the code with your phone to get your copy.',
-  };
-  const speak = (screen) => {
-    const f = LINES[screen]; if (!voiceOn || !f || !window.speechSynthesis) return;
-    try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(f()); u.rate = 0.95; speechSynthesis.speak(u); } catch (e) {}
-  };
-
   // ---------- Media ----------
   const M = { stream: null, camId: '', micId: '', ac: null, raf: 0, heard: false };
   const live = $('#live');
@@ -284,7 +269,6 @@
     state.screen = screen;
     document.body.dataset.screen = screen;
     if (screen !== 'ready') $('.devices').open = false;
-    speak(screen);
     refresh();
   }
   function refresh() {
@@ -541,7 +525,6 @@
 
   // ---------- Accessibility ----------
   $('#bigBtn').addEventListener('click', () => { const on = !document.body.classList.contains('big'); document.body.classList.toggle('big', on); $('#bigBtn').setAttribute('aria-pressed', String(on)); });
-  $('#voiceBtn').addEventListener('click', () => { voiceOn = !voiceOn; $('#voiceBtn').setAttribute('aria-pressed', String(voiceOn)); if (voiceOn) speak(state.screen); else if (window.speechSynthesis) speechSynthesis.cancel(); });
 
   // ---------- Kiosk behaviour ----------
   let lastTap = Date.now();
@@ -612,7 +595,7 @@
     $('#swatches').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; S.accent = b.dataset.c; saveSettings(); applyTheme(); renderStaff(); });
     $('#swatches').addEventListener('input', (e) => { if (e.target.type === 'color') { S.accent = e.target.value; saveSettings(); applyTheme(); renderStaff(); } });
     $$('[data-set]').forEach((el) => el.addEventListener('input', () => { S[el.dataset.set] = el.value; saveSettings(); applyTheme(); }));
-    $$('[data-toggle]').forEach((el) => el.addEventListener('click', () => { const k = el.dataset.toggle; S[k] = !S[k]; if (k === 'voiceGuide') { voiceOn = S[k]; $('#voiceBtn').setAttribute('aria-pressed', String(voiceOn)); } saveSettings(); applyTheme(); renderStaff(); }));
+    $$('[data-toggle]').forEach((el) => el.addEventListener('click', () => { const k = el.dataset.toggle; S[k] = !S[k]; saveSettings(); applyTheme(); renderStaff(); }));
     $('#resetPrompts').addEventListener('click', () => { S.promptsText = ''; saveSettings(); renderStaff(true); });
     $('#logoFile').addEventListener('change', (e) => {
       const f = e.target.files && e.target.files[0]; if (!f) return;
@@ -728,7 +711,6 @@
   // ---------- Start ----------
   function init() {
     applyTheme(); buildStaff();
-    if (voiceOn) $('#voiceBtn').setAttribute('aria-pressed', 'true');
     if (REMOTE) { $('#remoteCard').hidden = true; }
     else { const u = new URL(location.href); u.search = '?remote=1'; u.hash = ''; qrInto($('#remoteQr'), u.toString()); }
     show('welcome');

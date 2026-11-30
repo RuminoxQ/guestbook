@@ -27,7 +27,7 @@ Open the **host gallery**, enter the gallery code (the part after `guestbook-` i
 
 ## Staff settings (per device)
 
-Event type, event details, logo, brand colour, questions, time limit, time-left reminder, video quality (Saver / Standard / High), host messages, voice guide, overlay on/off, kiosk mode, idle timeout, thank-you time and PIN. Settings are stored in that device’s browser.
+Event type, event details, logo, brand colour, questions, time limit, time-left reminder, video quality (Saver / Standard / High), host messages, overlay on/off, kiosk mode, idle timeout, thank-you time and PIN. Settings are stored in that device’s browser.
 
 ## 24-hour clean-up
 

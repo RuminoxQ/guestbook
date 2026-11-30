@@ -29,7 +29,6 @@ window.GUESTBOOK_CONFIG = {
     hostMessages: true,    // opening and closing messages from the hosts
     prompts: true,         // prompt cards during recording
     overlay: true,         // event name / logo saved into videos
-    voiceGuide: false,     // spoken instructions
     kiosk: true,           // full screen, camera kept on, return to start when idle
     idleSeconds: 90,       // go back to the start after this long with no taps
     thanksSeconds: 25,     // how long the thank-you screen (with its QR code) stays up
