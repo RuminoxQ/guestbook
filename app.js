@@ -143,7 +143,7 @@
     else if (kind === 'final') tone(990, 0.1, 0, 0.16, 'square');
     else if (kind === 'end') { tone(1320, 0.18, 0, 0.22); tone(990, 0.18, 0.18, 0.22); tone(660, 0.4, 0.36, 0.22); }
   };
-  const clips = { open: $('#clip-open'), close: $('#clip-close') };
+  const clips = { open: $('#clip-open'), beep: $('#clip-beep'), close: $('#clip-close') };
   const stopClips = () => { clearTimer('clip'); Object.values(clips).forEach((c) => { c.onended = c.onerror = null; c.pause(); }); };
   const playClip = (el, done) => {
     stopClips();
@@ -384,11 +384,16 @@
   // ---------- Countdown & host message ----------
   function countdown(then) {
     show('countdown');
-    let n = 3; $('#countdown').textContent = n; play('tick');
+    let n = 3; $('#countdown').classList.remove('cd-text'); $('#countdown').textContent = n; play('tick');
     clearTimer('cd');
     timers.cd = setInterval(() => {
       n -= 1;
-      if (n <= 0) { clearTimer('cd'); play('go'); then(); }
+      if (n <= 0) {
+        clearTimer('cd');
+        const go = () => { if (state.screen !== 'countdown') return; $('#countdown').classList.remove('cd-text'); play('go'); then(); };
+        if (S.hostMessages) { $('#countdown').classList.add('cd-text'); $('#countdown').textContent = 'Speak after the beep'; playClip(clips.beep, go); }
+        else go();
+      }
       else { $('#countdown').textContent = n; play('tick'); }
     }, 1000);
   }

@@ -282,7 +282,7 @@
         <div class="stack" style="gap:6px"><span class="small" style="font-weight:600;color:#0F172A">Reminder before the end</span><div class="seg" data-seg="remindAt"></div></div>
         <div class="stack" style="gap:6px"><span class="small" style="font-weight:600;color:#0F172A">Video quality</span><div class="seg" data-seg="quality"></div></div>
         <button type="button" class="toggle" data-toggle="sounds"><span>Countdown sounds<small>3-2-1 beeps, start tone, time-left chime, last-seconds ticks and end tone</small></span><span class="track"></span></button>
-        <button type="button" class="toggle" data-toggle="hostMessages"><span>Opening &amp; closing host messages</span><span class="track"></span></button>
+        <button type="button" class="toggle" data-toggle="hostMessages"><span>Host messages<small>Opening message, “please leave your message after the beep”, and closing message</small></span><span class="track"></span></button>
       </div>
       <div class="card">
         <h2>Kiosk &amp; security</h2>
@@ -321,6 +321,7 @@
 </div>
 
 <audio id="clip-open" src="assets/audio/opening_video_message.mp3" preload="auto"></audio>
+<audio id="clip-beep" src="assets/audio/please_leave_your_message_after_the_beep.mp3" preload="auto"></audio>
 <audio id="clip-close" src="assets/audio/closing_video_message.mp3" preload="auto"></audio>
 
 <script src="app.js"></script>

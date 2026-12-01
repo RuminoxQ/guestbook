@@ -129,6 +129,8 @@ body.big .panel { flex-basis: 520px; width: 520px; }
 .error-layer p { margin: 0; color: var(--muted); line-height: 1.55; }
 .busy { color: #E2E8F0; position: absolute; margin: 0; }
 .countdown { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; background: rgba(15,23,42,.35); font: 800 220px var(--head); color: #fff; pointer-events: none; }
+.countdown.cd-text { font-size: 64px; padding: 0 24px; text-align: center; line-height: 1.05; }
+@media (orientation: portrait), (max-width: 900px) { .countdown.cd-text { font-size: 40px !important; } }
 [data-theme="party"] .countdown { -webkit-text-stroke: 6px #1B1030; background: transparent; }
 [data-theme="wedding"] .countdown { font-style: italic; font-weight: 700; }
 .pill { position: absolute; top: 20px; left: 20px; display: flex; align-items: center; gap: 8px; height: 36px; padding: 0 14px; border-radius: 8px; background: #DC2626; color: #fff; font-weight: 700; font-size: 14px; letter-spacing: .04em; }
