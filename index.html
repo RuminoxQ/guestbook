@@ -113,7 +113,7 @@
         </div>
       </div>
 
-      <div class="steps" id="steps" aria-label="Progress" data-show="ready countdown recording review thanks"><div>Get ready</div><div>Record</div><div>Review</div><div>Done</div></div>
+      <div class="steps" id="steps" aria-label="Progress" data-show="ready pickup countdown recording review thanks"><div>Get ready</div><div>Record</div><div>Review</div><div>Done</div></div>
 
       <div>
         <p class="eyebrow" id="eyebrow"></p>
@@ -149,6 +149,14 @@
       <div class="grow stack" data-show="ready">
         <button type="button" class="btn" id="startBtn" disabled><span aria-hidden="true" style="width:14px;height:14px;border-radius:50%;background:#fff"></span>Start recording</button>
         <div class="toprow"><button type="button" class="btn ghost" data-act="reset">← Back</button><span class="small" id="limitHint"></span></div>
+      </div>
+
+      <!-- Pick up the phone -->
+      <div class="stack" data-show="pickup">
+        <p class="lead" style="color:var(--ink);font-size:20px">Hold the phone to your ear — the message and the beep play through it.</p>
+        <p class="small" id="pickupHint" aria-live="polite"></p>
+        <button type="button" class="btn" id="pickupReady">I’m holding the phone</button>
+        <button type="button" class="btn secondary" data-act="cancel">Cancel</button>
       </div>
 
       <!-- Countdown -->
@@ -271,6 +279,7 @@
       <div class="card">
         <h2>Recording</h2>
         <div class="stack" style="gap:6px"><span class="small" style="font-weight:600;color:#0F172A">Time limit</span><div class="seg" data-seg="maxSeconds"></div></div>
+        <div class="stack" style="gap:6px"><span class="small" style="font-weight:600;color:#0F172A">“Pick up the phone” before the message</span><div class="seg" data-seg="pickup"></div><span class="small">For a handset or phone. “Until they tap” waits for the guest to tap “I’m holding the phone”.</span></div>
         <div class="stack" style="gap:6px"><span class="small" style="font-weight:600;color:#0F172A">Reminder before the end</span><div class="seg" data-seg="remindAt"></div></div>
         <div class="stack" style="gap:6px"><span class="small" style="font-weight:600;color:#0F172A">Video quality</span><div class="seg" data-seg="quality"></div></div>
         <button type="button" class="toggle" data-toggle="sounds"><span>Sounds<small>Time-left chime, last-seconds ticks and end tone (the start beep always plays)</small></span><span class="track"></span></button>

@@ -23,10 +23,11 @@ window.GUESTBOOK_CONFIG = {
   // Defaults for each device. Staff can change these per device in the Staff panel.
   defaults: {
     maxSeconds: 90,        // recording time limit
+    pickup: 'tap',         // "Pick up the phone" step before the message: 'off' | 'tap' | 3 | 5 (seconds)
     remindAt: 10,          // seconds before the end to remind guests (0 = off)
     quality: 'standard',   // 'saver' | 'standard' | 'high'
-    sounds: true,          // countdown beeps, start tone, time-left chime, last-seconds ticks and end tone
-    hostMessages: true,    // opening and closing messages from the hosts
+    sounds: true,          // start beep, time-left chime, last-seconds ticks and end tone
+    hostMessages: true,    // "please leave your message after the beep" and the closing message
     prompts: true,         // prompt cards during recording
     overlay: true,         // event name / logo saved into videos
     kiosk: true,           // full screen, camera kept on, return to start when idle

@@ -292,12 +292,12 @@
 
   // ---------- Screens ----------
   const state = { screen: 'welcome', blob: null, url: '', ext: 'webm', duration: 0, lastId: null, promptIdx: 0 };
-  const STEP = { ready: 0, countdown: 1, recording: 1, review: 2, thanks: 3 };
-  const LIVE_SCREENS = ['ready', 'countdown', 'recording'];
+  const STEP = { ready: 0, pickup: 1, countdown: 1, recording: 1, review: 2, thanks: 3 };
+  const LIVE_SCREENS = ['ready', 'pickup', 'countdown', 'recording'];
 
   function titleFor(sc) {
     const t = T();
-    return { welcome: t.title, ready: t.readyTitle, countdown: 'Listen for the beep', recording: t.recordingTitle, review: t.reviewTitle, thanks: fill(t.thanksTitle) }[sc] || '';
+    return { welcome: t.title, ready: t.readyTitle, pickup: 'Pick up the phone', countdown: 'Listen for the beep', recording: t.recordingTitle, review: t.reviewTitle, thanks: fill(t.thanksTitle) }[sc] || '';
   }
   function show(screen) {
     state.screen = screen;
@@ -321,7 +321,7 @@
     $('#ovBanner').hidden = !(showOv && t.overlay === 'sticker');
     $('#ovNames').hidden = !(showOv && t.overlay === 'names' && sc !== 'welcome');
     $('#recPill').hidden = sc !== 'recording';
-    $('#countdown').hidden = sc !== 'countdown';
+    $('#countdown').hidden = !['pickup', 'countdown'].includes(sc);
     if (sc !== 'recording') { $('#warnBanner').hidden = true; $('#finalNum').hidden = true; }
     $('#promptCard').hidden = sc !== 'recording' || !S.prompts || !prompts().length;
     $('#startBtn').disabled = !streamOk();
@@ -329,7 +329,7 @@
     const nm = ($('#guestName').value || '').trim();
     $('#caption').textContent = nm ? 'From ' + nm : 'A note for ' + S.audience;
     $('#limitHint').textContent = 'Up to ' + maxLabel() + (S.remindAt > 0 && S.remindAt < S.maxSeconds ? ' · reminder at ' + S.remindAt + ' s left' : '');
-    $('#ctaSub').textContent = 'Up to ' + maxLabel() + (S.theme === 'party' ? ' · 3, 2, 1… go!' : ' · camera and microphone');
+    $('#ctaSub').textContent = 'Up to ' + maxLabel() + ' · camera and microphone';
   }
 
   function applyTheme() {
@@ -395,10 +395,34 @@
     if (S.hostMessages) playClip(clips.beep, beep);
     else { clearTimer('cd'); timers.cd = setTimeout(beep, 900); }
   }
+  // Optional first step for a handset (e.g. a Bluetooth phone): ask the guest to pick it up before
+  // the message plays, either until they tap "I'm holding the phone" or for a few seconds.
+  function pickupThen(then) {
+    if (!S.pickup || S.pickup === 'off') { then(); return; }
+    show('pickup');
+    const cd = $('#countdown');
+    cd.classList.add('cd-text'); cd.textContent = 'Pick up the phone';
+    const hint = $('#pickupHint');
+    clearTimer('cd');
+    if (S.pickup === 'tap') { hint.textContent = 'Tap the button when the phone is at your ear.'; return; }
+    let left = +S.pickup || 3;
+    const step = () => {
+      if (state.screen !== 'pickup') return;
+      if (left <= 0) { then(); return; }
+      hint.textContent = 'The message starts in ' + left + ' s…';
+      left -= 1; timers.cd = setTimeout(step, 1000);
+    };
+    step();
+  }
+  const startMessage = () => beepThen(record);
   $('#startBtn').addEventListener('click', () => {
     sfxCtx();
     if (!streamOk()) return;
-    beepThen(record);
+    pickupThen(startMessage);
+  });
+  $('#pickupReady').addEventListener('click', () => {
+    if (state.screen !== 'pickup') return;
+    clearTimer('cd'); sfxCtx(); startMessage();
   });
 
   // ---------- Recording with the theme overlay drawn into the video ----------
@@ -571,7 +595,7 @@
   }, true);
   setInterval(() => {
     if (!S.kiosk || REMOTE) return;
-    if (['ready', 'review'].includes(state.screen) && $('#staffLayer').hidden && Date.now() - lastTap > S.idleSeconds * 1000) reset();
+    if (['ready', 'pickup', 'review'].includes(state.screen) && $('#staffLayer').hidden && Date.now() - lastTap > S.idleSeconds * 1000) reset();
   }, 5000);
   window.addEventListener('beforeunload', (e) => { if (S.kiosk && !REMOTE) { e.preventDefault(); e.returnValue = ''; } });
   document.addEventListener('contextmenu', (e) => { if (S.kiosk && !REMOTE) e.preventDefault(); });
@@ -607,6 +631,7 @@
   // ---------- Staff panel ----------
   const SEGS = {
     maxSeconds: [[30, '30 s'], [60, '1 min'], [90, '1.5 min'], [120, '2 min'], [180, '3 min']],
+    pickup: [['off', 'Off'], ['tap', 'Until they tap'], [3, '3 s'], [5, '5 s']],
     remindAt: [[0, 'Off'], [5, '5 s'], [10, '10 s'], [15, '15 s'], [30, '30 s']],
     quality: Object.entries(QUALITY).map(([k, q]) => [k, q.label + '<small style="display:block;font-weight:500;font-size:11px">' + q.sub + '</small>']),
     idleSeconds: [[45, '45 s'], [90, '1.5 min'], [180, '3 min']],
