@@ -138,12 +138,12 @@
   const play = (kind, force) => {
     if (!S.sounds && !force) return;
     if (kind === 'tick') tone(880, 0.14, 0, 0.22);
-    else if (kind === 'go') { tone(1320, 0.45, 0, 0.26); tone(1980, 0.3, 0, 0.06); }
+    else if (kind === 'go') { tone(1000, 0.6, 0, 0.6, 'sine'); tone(2000, 0.6, 0, 0.08, 'sine'); }
     else if (kind === 'warn') { tone(660, 0.18, 0, 0.2, 'triangle'); tone(880, 0.26, 0.2, 0.2, 'triangle'); }
     else if (kind === 'final') tone(990, 0.1, 0, 0.16, 'square');
     else if (kind === 'end') { tone(1320, 0.18, 0, 0.22); tone(990, 0.18, 0.18, 0.22); tone(660, 0.4, 0.36, 0.22); }
   };
-  const clips = { open: $('#clip-open'), beep: $('#clip-beep'), close: $('#clip-close') };
+  const clips = { beep: $('#clip-beep'), close: $('#clip-close') };
   const stopClips = () => { clearTimer('clip'); Object.values(clips).forEach((c) => { c.onended = c.onerror = null; c.pause(); }); };
   const playClip = (el, done) => {
     stopClips();
@@ -292,12 +292,12 @@
 
   // ---------- Screens ----------
   const state = { screen: 'welcome', blob: null, url: '', ext: 'webm', duration: 0, lastId: null, promptIdx: 0 };
-  const STEP = { ready: 0, intro: 1, countdown: 1, recording: 1, review: 2, thanks: 3 };
-  const LIVE_SCREENS = ['ready', 'intro', 'countdown', 'recording'];
+  const STEP = { ready: 0, countdown: 1, recording: 1, review: 2, thanks: 3 };
+  const LIVE_SCREENS = ['ready', 'countdown', 'recording'];
 
   function titleFor(sc) {
     const t = T();
-    return { welcome: t.title, ready: t.readyTitle, intro: 'A message from ' + esc(S.audience), countdown: 'Get ready', recording: t.recordingTitle, review: t.reviewTitle, thanks: fill(t.thanksTitle) }[sc] || '';
+    return { welcome: t.title, ready: t.readyTitle, countdown: 'Listen for the beep', recording: t.recordingTitle, review: t.reviewTitle, thanks: fill(t.thanksTitle) }[sc] || '';
   }
   function show(screen) {
     state.screen = screen;
@@ -320,7 +320,6 @@
     $('#ovLower').hidden = !(showOv && t.overlay === 'lowerthird');
     $('#ovBanner').hidden = !(showOv && t.overlay === 'sticker');
     $('#ovNames').hidden = !(showOv && t.overlay === 'names' && sc !== 'welcome');
-    $('#introPill').hidden = sc !== 'intro';
     $('#recPill').hidden = sc !== 'recording';
     $('#countdown').hidden = sc !== 'countdown';
     if (sc !== 'recording') { $('#warnBanner').hidden = true; $('#finalNum').hidden = true; }
@@ -382,28 +381,25 @@
   $('#nextPrompt').addEventListener('click', () => { state.promptIdx += S.theme === 'party' ? 1 + Math.floor(Math.random() * Math.max(1, prompts().length - 1)) : 1; renderPrompt(); });
 
   // ---------- Countdown & host message ----------
-  function countdown(then) {
+  // "Please leave your message after the beep" → beep → recording starts once the beep has finished.
+  function beepThen(then) {
     show('countdown');
-    let n = 3; $('#countdown').classList.remove('cd-text'); $('#countdown').textContent = n; play('tick');
-    clearTimer('cd');
-    timers.cd = setInterval(() => {
-      n -= 1;
-      if (n <= 0) {
-        clearTimer('cd');
-        const go = () => { if (state.screen !== 'countdown') return; $('#countdown').classList.remove('cd-text'); play('go'); then(); };
-        if (S.hostMessages) { $('#countdown').classList.add('cd-text'); $('#countdown').textContent = 'Speak after the beep'; playClip(clips.beep, go); }
-        else go();
-      }
-      else { $('#countdown').textContent = n; play('tick'); }
-    }, 1000);
+    const cd = $('#countdown');
+    cd.classList.add('cd-text'); cd.textContent = 'Speak after the beep';
+    const beep = () => {
+      if (state.screen !== 'countdown') return;
+      cd.textContent = 'Beep!';
+      play('go', true); // always play the beep, even if the other sounds are switched off
+      clearTimer('cd'); timers.cd = setTimeout(() => { if (state.screen === 'countdown') { cd.classList.remove('cd-text'); then(); } }, 650);
+    };
+    if (S.hostMessages) playClip(clips.beep, beep);
+    else { clearTimer('cd'); timers.cd = setTimeout(beep, 900); }
   }
   $('#startBtn').addEventListener('click', () => {
     sfxCtx();
     if (!streamOk()) return;
-    if (S.hostMessages) { show('intro'); playClip(clips.open, () => { if (state.screen === 'intro') countdown(record); }); }
-    else countdown(record);
+    beepThen(record);
   });
-  $('#skipIntro').addEventListener('click', () => { stopClips(); countdown(record); });
 
   // ---------- Recording with the theme overlay drawn into the video ----------
   function pickType() {
@@ -575,7 +571,7 @@
   }, true);
   setInterval(() => {
     if (!S.kiosk || REMOTE) return;
-    if (['ready', 'review', 'intro'].includes(state.screen) && $('#staffLayer').hidden && Date.now() - lastTap > S.idleSeconds * 1000) reset();
+    if (['ready', 'review'].includes(state.screen) && $('#staffLayer').hidden && Date.now() - lastTap > S.idleSeconds * 1000) reset();
   }, 5000);
   window.addEventListener('beforeunload', (e) => { if (S.kiosk && !REMOTE) { e.preventDefault(); e.returnValue = ''; } });
   document.addEventListener('contextmenu', (e) => { if (S.kiosk && !REMOTE) e.preventDefault(); });
@@ -707,7 +703,7 @@
   }
   async function openCheck() { $('#checkLayer').hidden = false; await runCheck(); }
   async function runCheck() {
-    ['camera', 'mic', 'speaker', 'storage', 'net', 'upload', 'rec'].forEach((k) => setCheck(k, '', k === 'speaker' ? 'Play your opening message and check you can hear it' : k === 'upload' ? 'Sends a tiny test image (deleted after 24 hours)' : 'Checking…'));
+    ['camera', 'mic', 'speaker', 'storage', 'net', 'upload', 'rec'].forEach((k) => setCheck(k, '', k === 'speaker' ? 'Play your message and the beep, and check you can hear them' : k === 'upload' ? 'Sends a tiny test image (deleted after 24 hours)' : 'Checking…'));
     const t = pickType();
     setCheck('rec', t ? 'ok' : 'warn', t ? 'This browser can record video (' + t.split(';')[0] + ')' : 'This browser cannot record video. Use current Chrome, Edge, Safari or Firefox.');
     M.heard = false;
@@ -732,7 +728,7 @@
   }
   $('#runCheck').addEventListener('click', runCheck);
   $('#closeCheck').addEventListener('click', () => { $('#checkLayer').hidden = true; refresh(); renderStaff(); });
-  $('#playTest').addEventListener('click', () => { const c = clips.open; stopClips(); try { c.currentTime = 0; } catch (e) {} c.play().catch(() => {}); setCheck('speaker', '', 'Playing your opening message. Did you hear it clearly? Tap “I heard it”.'); });
+  $('#playTest').addEventListener('click', () => { const c = clips.beep; stopClips(); try { c.currentTime = 0; } catch (e) {} c.play().then(() => { c.onended = () => play('go', true); }).catch(() => {}); setCheck('speaker', '', 'Playing “please leave your message after the beep” and the beep. Did you hear both clearly? Tap “I heard it”.'); });
   $('#heardYes').addEventListener('click', () => setCheck('speaker', 'ok', 'Speaker works'));
   $('#testUpload').addEventListener('click', async () => {
     setCheck('upload', '', 'Uploading a tiny test image…');

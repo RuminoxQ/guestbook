@@ -95,7 +95,6 @@
       </div>
 
       <div class="countdown" id="countdown" aria-live="assertive" hidden></div>
-      <div class="pill light" id="introPill" hidden><svg width="18" height="18" style="color:var(--accent)"><use href="#i-speaker"/></svg>A message from <span data-bind="audience"></span></div>
       <div class="pill" id="recPill" hidden><span class="rec-dot" aria-hidden="true"></span><span id="recPillText">REC 0:00</span></div>
       <div class="warn-banner" id="warnBanner" role="status" hidden><svg width="18" height="18"><use href="#i-clock"/></svg><span id="warnText"></span></div>
       <div class="final-num" id="finalNum" aria-hidden="true" hidden></div>
@@ -114,7 +113,7 @@
         </div>
       </div>
 
-      <div class="steps" id="steps" aria-label="Progress" data-show="ready intro countdown recording review thanks"><div>Get ready</div><div>Record</div><div>Review</div><div>Done</div></div>
+      <div class="steps" id="steps" aria-label="Progress" data-show="ready countdown recording review thanks"><div>Get ready</div><div>Record</div><div>Review</div><div>Done</div></div>
 
       <div>
         <p class="eyebrow" id="eyebrow"></p>
@@ -137,7 +136,7 @@
 
       <!-- Get ready -->
       <div class="stack" data-show="ready">
-        <p class="lead">Check you’re in the picture, then press record. There’s a 3-second countdown.</p>
+        <p class="lead">Check you’re in the picture, then press record. You’ll hear a short message, then a beep — start talking after the beep.</p>
         <div class="meter" aria-hidden="true"></div>
         <details class="devices">
           <summary><svg width="18" height="18"><use href="#i-sliders"/></svg>Camera &amp; microphone (remembered on this device)</summary>
@@ -152,16 +151,9 @@
         <div class="toprow"><button type="button" class="btn ghost" data-act="reset">← Back</button><span class="small" id="limitHint"></span></div>
       </div>
 
-      <!-- Host message -->
-      <div class="stack" data-show="intro">
-        <p class="lead" style="color:var(--ink);font-size:17px">Listen to a quick message from <span data-bind="audience"></span>. Recording starts right after.</p>
-        <button type="button" class="btn secondary" id="skipIntro">Skip to countdown</button>
-        <button type="button" class="btn ghost" data-act="cancel">Cancel</button>
-      </div>
-
       <!-- Countdown -->
       <div class="stack" data-show="countdown">
-        <p class="lead" style="color:var(--ink);font-size:20px">Get ready… look at the camera and smile.</p>
+        <p class="lead" style="color:var(--ink);font-size:20px">Start talking right after the beep. Look at the camera and smile.</p>
         <button type="button" class="btn secondary" data-act="cancel">Cancel</button>
       </div>
 
@@ -281,8 +273,8 @@
         <div class="stack" style="gap:6px"><span class="small" style="font-weight:600;color:#0F172A">Time limit</span><div class="seg" data-seg="maxSeconds"></div></div>
         <div class="stack" style="gap:6px"><span class="small" style="font-weight:600;color:#0F172A">Reminder before the end</span><div class="seg" data-seg="remindAt"></div></div>
         <div class="stack" style="gap:6px"><span class="small" style="font-weight:600;color:#0F172A">Video quality</span><div class="seg" data-seg="quality"></div></div>
-        <button type="button" class="toggle" data-toggle="sounds"><span>Countdown sounds<small>3-2-1 beeps, start tone, time-left chime, last-seconds ticks and end tone</small></span><span class="track"></span></button>
-        <button type="button" class="toggle" data-toggle="hostMessages"><span>Host messages<small>Opening message, “please leave your message after the beep”, and closing message</small></span><span class="track"></span></button>
+        <button type="button" class="toggle" data-toggle="sounds"><span>Sounds<small>Time-left chime, last-seconds ticks and end tone (the start beep always plays)</small></span><span class="track"></span></button>
+        <button type="button" class="toggle" data-toggle="hostMessages"><span>Host messages<small>“Please leave your message after the beep” and the closing message</small></span><span class="track"></span></button>
       </div>
       <div class="card">
         <h2>Kiosk &amp; security</h2>
@@ -311,7 +303,7 @@
     <ul class="checks">
       <li id="ck-camera"><div class="ic">·</div><div><b>Camera</b><small>Checking…</small></div></li>
       <li id="ck-mic"><div class="ic">·</div><div><b>Microphone</b><small>Say something…</small></div><div class="meter" style="width:120px" aria-hidden="true"></div></li>
-      <li id="ck-speaker"><div class="ic">·</div><div><b>Speaker</b><small>Play your opening message and check you can hear it</small></div><button type="button" class="btn secondary sm" id="playTest">Play message</button><button type="button" class="btn secondary sm" id="heardYes">I heard it</button></li>
+      <li id="ck-speaker"><div class="ic">·</div><div><b>Speaker</b><small>Play your message and the beep, and check you can hear them</small></div><button type="button" class="btn secondary sm" id="playTest">Play message</button><button type="button" class="btn secondary sm" id="heardYes">I heard it</button></li>
       <li id="ck-storage"><div class="ic">·</div><div><b>Storage</b><small>Checking…</small></div></li>
       <li id="ck-net"><div class="ic">·</div><div><b>Internet</b><small>Checking…</small></div></li>
       <li id="ck-upload"><div class="ic">·</div><div><b>Upload to the host gallery</b><small>Sends a tiny test image (deleted after 24 hours)</small></div><button type="button" class="btn secondary sm" id="testUpload">Test upload</button></li>
@@ -320,7 +312,6 @@
   </div>
 </div>
 
-<audio id="clip-open" src="assets/audio/opening_video_message.mp3" preload="auto"></audio>
 <audio id="clip-beep" src="assets/audio/please_leave_your_message_after_the_beep.mp3" preload="auto"></audio>
 <audio id="clip-close" src="assets/audio/closing_video_message.mp3" preload="auto"></audio>
 

@@ -50,7 +50,7 @@ Repository secrets `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, `CLOUDINARY_AP
 | `config.js` | Shared event settings |
 | `themes.js` | Event types: wording, colours and question packs |
 | `styles.css` | Shared styles |
-| `assets/audio/` | Host messages: opening, “please leave your message after the beep”, closing |
+| `assets/audio/` | Host messages: “please leave your message after the beep” and closing |
 | `og-image.jpg`, `favicon.png`, `apple-touch-icon.png`, `assets/brand/` | Moments logo and link-preview image |
 | `vendor/` | QR code (qrcode-generator, MIT) and zip (JSZip, MIT) libraries |
 | `scripts/cleanup.mjs` | The 24-hour clean-up job |
