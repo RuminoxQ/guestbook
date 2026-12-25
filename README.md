@@ -9,6 +9,16 @@ A browser-based **video guestbook** for any kind of event — conferences, parti
 - **Host gallery:** `https://ruminoxq.github.io/guestbook/gallery.html`
 - **Storage:** Cloudinary (`whgs8x00`, preset `guestbook_kiosk`). Every upload is **deleted automatically 24 hours after upload** by `.github/workflows/cloudinary-cleanup.yml`.
 
+
+## The Call style
+
+Pick **The Call** in **Staff panel → Event type** (saved on that device), or set `theme: 'call'` in `config.js` for every device. The hosts ring the guest: Answer → greeting → dial a question → beep → record → check → QR copy. Sounds, uploads, the offline queue and the 24-hour delete are the same as in the other styles.
+
+- **Staff panel → The Call:** who is calling, telephone colour (jade, tomato, midnight), first language (English, Bahasa Melayu, Chinese), an optional ring sound, and the greeting video or photo.
+- The greeting chosen in the staff panel stays on that device. To use one everywhere, including guests' phones, upload it to `assets/` and set `call.greetingUrl` in `config.js`.
+- Built-in questions appear in all three languages. Questions you type yourself (the first 9 are used, one per dial number) are shown as written.
+- The code and wording live in `call.js`.
+
 ## Before the event
 
 1. Edit **`config.js`** on GitHub: `theme`, event name, who messages are for (`audience`), subtitle, date, brand colour, optional `logoUrl` and questions. These apply to every device, including guests’ phones. (Staff can also change them per device in **Staff panel → Event type / Event details / Branding**; a logo uploaded there stays on that device only.)

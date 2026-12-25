@@ -90,6 +90,17 @@ window.GUESTBOOK_THEMES = {
       'Describe {audience} in three words',
     ],
   },
+  call: {
+    label: 'The Call',
+    blurb: 'The hosts ring your guest. A big rotary dial, a greeting video and three languages.',
+    accent: '#F4BC3A',
+    overlay: 'lowerthird',
+    teamField: false,
+    art: '', stageText: '', title: '', lead: '', cta: '', chips: [], remoteTitle: '', remoteText: '',
+    readyTitle: '', recordingTitle: '', reviewTitle: '', consent: '', consentHint: '', thanksStage: '', thanksTitle: '',
+    // The English list. Built-in questions are also shown in Malay and Chinese (see call.js).
+    prompts: window.GUESTBOOK_CALL ? window.GUESTBOOK_CALL.strings.en.qs : [],
+  },
   custom: {
     label: 'Custom',
     blurb: 'A neutral look. Set your own colours, logo and questions.',

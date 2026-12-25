@@ -23,15 +23,22 @@
 <meta name="twitter:image" content="https://ruminoxq.github.io/guestbook/og-image.jpg">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="stylesheet" href="styles.css?v=20261225">
-<script src="config.js?v=20261225"></script>
-<script>document.documentElement.dataset.theme = (window.GUESTBOOK_CONFIG.theme || "corporate");</script>
+<link rel="stylesheet" href="styles.css?v=20261226">
+<script src="config.js?v=20261226"></script>
+<script>
+(() => { // a copy from "The Call" keeps its colour and language
+  const p = new URLSearchParams(location.search), call = p.get('t') === 'call', d = document.documentElement;
+  d.dataset.theme = call ? 'call' : (window.GUESTBOOK_CONFIG.theme || 'corporate');
+  d.dataset.colour = /^(jade|tomato|midnight)$/.test(p.get('c') || '') ? p.get('c') : ((window.GUESTBOOK_CONFIG.call || {}).colour || 'jade');
+  if (call && ['ms', 'zh'].includes(p.get('l'))) d.lang = p.get('l');
+})();
+</script>
 </head>
 <body class="page">
 <main class="copy-wrap">
   <div>
-    <p class="eyebrow"><span id="eventName"></span> · Guestbook</p>
-    <h1 class="title">Your message for <span id="names"></span></h1>
+    <p class="eyebrow" id="eventName"></p>
+    <h1 class="title"><span id="forText">Your message for</span> <span id="names"></span></h1>
   </div>
   <section class="frame">
     <div class="stage" id="stage">
@@ -46,21 +53,25 @@
     <button type="button" class="btn" id="dl" disabled>Download</button>
     <span class="small" id="meta" style="text-align:center"></span>
   </div>
-  <div class="status-card"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2"/><path d="M10 2h4"/></svg></div><div><b>Private · deleted after 24 hours</b><span>Only people with this link can see it. Download it now to keep it — it’s removed automatically 24 hours after it was uploaded.</span></div></div>
+  <div class="status-card"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2"/><path d="M10 2h4"/></svg></div><div><b id="privT">Private · deleted after 24 hours</b><span id="privX">Only people with this link can see it. Download it now to keep it — it’s removed automatically 24 hours after it was uploaded.</span></div></div>
 </main>
 <script>
 (() => {
   const C = window.GUESTBOOK_CONFIG, p = new URLSearchParams(location.search);
   const $ = (s) => document.querySelector(s);
-  if (C.accent) document.documentElement.style.setProperty('--accent', C.accent);
-  $('#eventName').textContent = C.eventName; $('#names').textContent = C.audience || 'the hosts';
+  const X = { ms: { f: 'Mesej anda untuk', pt: 'Peribadi, dipadam selepas 24 jam', px: 'Hanya orang yang ada pautan ini boleh melihatnya. Muat turun sekarang untuk menyimpannya.', dl: 'Muat turun video', w1: 'Masih dihantar…', x1: 'Mesej anda sedang dihantar. Halaman ini dikemas kini sendiri.', w2: 'Belum tersedia', x2: 'Ia mungkin masih menunggu Wi-Fi. Biarkan halaman ini terbuka atau kembali kemudian.', w0: 'Mendapatkan salinan anda…' },
+    zh: { f: '您的留言，送给', pt: '私密链接，24 小时后删除', px: '只有拥有此链接的人才能查看。请现在下载保存。', dl: '下载视频', w1: '仍在发送…', x1: '您的留言正在发送，本页会自动更新。', w2: '暂时无法打开', x2: '可能仍在等待 Wi-Fi。请保持本页打开，或稍后再来。', w0: '正在获取您的留言…' } }[document.documentElement.lang];
+  const call = p.get('t') === 'call';
+  if (X) { $('#forText').textContent = X.f; $('#privT').textContent = X.pt; $('#privX').textContent = X.px; $('#waitTitle').textContent = X.w0; }
+  if (C.accent && !call) document.documentElement.style.setProperty('--accent', C.accent);
+  $('#eventName').textContent = (call && (p.get('e') || '').slice(0, 80)) || C.eventName; $('#names').textContent = (call && (p.get('a') || '').slice(0, 80)) || C.audience || 'the hosts';
   $('#date').textContent = C.eventDate || '';
   const id = (p.get('i') || '').replace(/[^\w-]/g, ''), rt = p.get('r') === 'image' ? 'image' : 'video', ext = (p.get('f') || '').replace(/[^\w]/g, ''), kind = p.get('k') || (rt === 'image' ? 'photo' : 'video'), name = (p.get('n') || '').slice(0, 60);
   if (name) $('#caption').textContent = 'From ' + name;
   if (!id || !ext) { $('#waitTitle').textContent = 'This link is incomplete'; $('#waitText').textContent = 'Scan the QR code on the guestbook screen again.'; return; }
   const url = 'https://res.cloudinary.com/' + encodeURIComponent(C.cloudName) + '/' + rt + '/upload/' + id + '.' + ext;
   const label = kind === 'photo' ? 'photo' : kind === 'audio' ? 'voice note' : 'video';
-  $('#dl').textContent = 'Download ' + label;
+  $('#dl').textContent = X ? X.dl : 'Download ' + label;
   let tries = 0, blob = null;
   async function check() {
     tries++;
@@ -71,6 +82,7 @@
     $('#waitTitle').textContent = tries < 3 ? 'Still uploading…' : 'Not available yet';
     $('#waitText').textContent = tries < 3 ? 'Your message is on its way from the guestbook. This page updates by itself.'
       : 'It may still be waiting on the guestbook for Wi-Fi — keep this page open or come back later. Messages are deleted 24 hours after upload.';
+    if (X) { $('#waitTitle').textContent = tries < 3 ? X.w1 : X.w2; $('#waitText').textContent = tries < 3 ? X.x1 : X.x2; }
     setTimeout(check, tries < 20 ? 10000 : 60000);
   }
   function showMedia() {

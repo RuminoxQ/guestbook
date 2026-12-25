@@ -13,15 +13,29 @@
   const base = Object.assign({}, C.defaults, {
     theme: THEMES[C.theme] ? C.theme : 'corporate', eventName: C.eventName, audience: C.audience || 'the hosts',
     subtitle: C.subtitle || '', eventDate: C.eventDate || '', accent: C.accent || '', logo: '', promptsText: (C.prompts || []).join('\n'),
+    caller: (C.call || {}).caller || '', callColour: (C.call || {}).colour || 'jade', lang: (C.call || {}).language || 'en', ringSound: false,
   });
   let saved = {};
   try { saved = JSON.parse(localStorage.getItem(STORE_KEY) || '{}'); } catch (e) {}
   const S = Object.assign({}, base, REMOTE ? {} : saved);
   if (REMOTE) { S.kiosk = false; S.pickup = 'off'; } // guests on their own phone have no handset to pick up
+  // A guest who scanned the code on a device running The Call gets that same call on their phone.
+  if (REMOTE && params.get('t') === 'call') {
+    const g = (k, d) => (params.get(k) || d || '').slice(0, 80);
+    S.theme = 'call'; S.eventName = g('e', S.eventName); S.subtitle = g('s', ''); S.audience = g('a', S.audience); S.caller = g('w', ''); S.callColour = g('c', S.callColour); S.lang = g('l', S.lang);
+  }
   if (!THEMES[S.theme]) S.theme = 'corporate';
+  const CALL = window.GUESTBOOK_CALL;
+  if (!CALL.colours[S.callColour]) S.callColour = 'jade';
+  if (!CALL.strings[S.lang]) S.lang = 'en';
   const saveSettings = () => { if (REMOTE) return; try { localStorage.setItem(STORE_KEY, JSON.stringify(S)); } catch (e) { alert('Could not save settings — the logo may be too large.'); } };
   const T = () => THEMES[S.theme] || THEMES.corporate;
-  const accent = () => S.accent || T().accent;
+  const isCall = () => S.theme === 'call';
+  const accent = () => isCall() ? CALL.colours[S.callColour].key : S.accent || T().accent;
+  // Wording for The Call, in the guest's language. Other styles keep their own text.
+  let lang = S.lang;
+  const tr = (k, ...a) => { const v = CALL.strings[lang][k] || CALL.strings.en[k]; return typeof v === 'function' ? v(...a) : v; };
+  const who = () => S.audience === 'the organisers' ? tr('hosts') : S.audience;
 
   const QUALITY = {
     saver: { long: 854, vbps: 1000000, label: 'Saver', sub: '≈6 MB/min' },
@@ -138,7 +152,8 @@
   };
   const play = (kind, force) => {
     if (!S.sounds && !force) return;
-    if (kind === 'tick') tone(880, 0.14, 0, 0.22);
+    if (kind === 'ring') [0, 0.5].forEach((d) => { tone(440, 0.34, d, 0.16); tone(480, 0.34, d, 0.16); });
+    else if (kind === 'tick') tone(880, 0.14, 0, 0.22);
     else if (kind === 'go') { tone(1000, 0.6, 0, 0.6, 'sine'); tone(2000, 0.6, 0, 0.08, 'sine'); }
     else if (kind === 'warn') { tone(660, 0.18, 0, 0.2, 'triangle'); tone(880, 0.26, 0.2, 0.2, 'triangle'); }
     else if (kind === 'final') tone(990, 0.1, 0, 0.16, 'square');
@@ -221,7 +236,7 @@
     unsupported: ['Recording not supported', 'This browser cannot record video. Use a current version of Chrome, Edge, Safari or Firefox.'],
     other: ['Could not start', 'Something stopped the camera or microphone from starting. Try again or pick another device.'],
   };
-  function fail(code) { const [t, x] = ERRS[code] || ERRS.other; $('#errTitle').textContent = t; $('#errText').textContent = x; M.error = code; refresh(); return false; }
+  function fail(code) { const loc = isCall() && tr('errs'); const [t, x] = (loc && (loc[code] || loc.other)) || ERRS[code] || ERRS.other; $('#errTitle').textContent = t; $('#errText').textContent = x; M.error = code; refresh(); return false; }
 
   function startMeter() {
     if (!M.stream || !M.stream.getAudioTracks().length) return;
@@ -279,7 +294,7 @@
       const wantCam = matchSaved(cams, S.cam), wantMic = matchSaved(mics, S.mic);
       const savedBack = (wantCam && wantCam.deviceId !== M.camId) || (wantMic && wantMic.deviceId !== M.micId);
       if (camGone) M.camId = ''; if (micGone) M.micId = '';
-      if (camGone || micGone || savedBack || (!M.stream && state.screen === 'ready')) ensureStream(true);
+      if (camGone || micGone || savedBack || (!M.stream && ['ready', 'dial'].includes(state.screen))) ensureStream(true);
     });
   }
   function pickDevice(kind, sel) {
@@ -293,14 +308,17 @@
 
   // ---------- Screens ----------
   const state = { screen: 'welcome', blob: null, url: '', ext: 'webm', duration: 0, lastId: null, promptIdx: 0 };
-  const STEP = { ready: 0, pickup: 1, countdown: 1, recording: 1, review: 2, thanks: 3 };
-  const LIVE_SCREENS = ['ready', 'pickup', 'countdown', 'recording'];
+  const STEP = { ready: 0, dial: 0, pickup: 1, countdown: 1, recording: 1, review: 2, thanks: 3 };
+  const LIVE_SCREENS = ['ready', 'dial', 'pickup', 'countdown', 'recording'];
 
   function titleFor(sc) {
     const t = T();
+    if (isCall()) return esc({ welcome: tr('head', cap(S.caller.trim() || who()), CALL.many(S.caller.trim() || who())), greet: tr('greetTitle'), dial: tr(callQs().length ? 'dialTitle' : 'dialSolo'), countdown: tr($('#cue').dataset.cue === 'beep' ? 'beep' : 'speak'), recording: state.question, review: tr('review'), thanks: tr('saved') }[sc] || '');
     return { welcome: t.title, ready: t.readyTitle, pickup: 'Pick up the phone', countdown: 'Listen for the beep', recording: t.recordingTitle, review: t.reviewTitle, thanks: fillHtml(t.thanksTitle) }[sc] || '';
   }
   function show(screen) {
+    if (isCall() && screen === 'ready') screen = 'dial'; // The Call checks the picture while the guest dials
+    state.spin = false; setTurn(0); setLamps(0);
     state.screen = screen;
     document.body.dataset.screen = screen;
     if (screen !== 'ready') $('.devices').open = false;
@@ -308,25 +326,27 @@
   }
   function refresh() {
     const sc = state.screen, t = T();
-    $$('[data-show]').forEach((el) => { el.hidden = !el.dataset.show.split(' ').includes(sc); });
+    const only = isCall() ? 'call' : 'std';
+    $$('[data-show]').forEach((el) => { el.hidden = !el.dataset.show.split(' ').includes(sc) || (!!el.dataset.only && el.dataset.only !== only); });
+    if (isCall()) refreshCall();
     $('#title').innerHTML = titleFor(sc);
     $$('#steps div').forEach((d, i) => { d.className = i === STEP[sc] ? 'on' : i < STEP[sc] ? 'done' : ''; });
     const hasVideo = !!(M.stream && M.stream.getVideoTracks().length);
     const liveScreen = LIVE_SCREENS.includes(sc);
-    live.hidden = !(hasVideo && (liveScreen || (sc === 'welcome' && S.theme !== 'wedding')));
+    live.hidden = !(hasVideo && (liveScreen || (sc === 'welcome' && S.theme !== 'wedding' && !isCall())));
     $('#heroLayer').classList.toggle('live', !live.hidden);
     $('#playVideo').hidden = sc !== 'review';
-    $('#chipReady').hidden = !(hasVideo && (sc === 'welcome' || sc === 'ready'));
+    $('#chipReady').hidden = !(hasVideo && !isCall() && (sc === 'welcome' || sc === 'ready'));
     $('#errorLayer').hidden = !(M.error && liveScreen && !hasVideo);
-    const showOv = S.overlay && (sc === 'ready' || sc === 'recording');
+    const showOv = S.overlay && !isCall() && (sc === 'ready' || sc === 'recording');
     $('#ovLower').hidden = !(showOv && t.overlay === 'lowerthird');
     $('#ovBanner').hidden = !(showOv && t.overlay === 'sticker');
     $('#ovNames').hidden = !(showOv && t.overlay === 'names');
-    $('#recPill').hidden = sc !== 'recording';
-    $('#cue').hidden = !['pickup', 'countdown'].includes(sc);
+    $('#recPill').hidden = sc !== 'recording' || isCall();
+    $('#cue').hidden = isCall() || !['pickup', 'countdown'].includes(sc);
     $$('#callSteps li').forEach((li) => { const k = li.dataset.call; li.className = k === sc ? 'on' : k === 'pickup' && sc === 'countdown' ? 'done' : ''; if (k === 'pickup') li.hidden = !S.pickup || S.pickup === 'off'; });
-    if (sc !== 'recording') { $('#warnBanner').hidden = true; $('#finalNum').hidden = true; }
-    $('#promptCard').hidden = sc !== 'recording' || !S.prompts || !prompts().length;
+    if (sc !== 'recording') { $('#warnBanner').hidden = true; $('#callWarn').hidden = true; $('#finalNum').hidden = true; }
+    $('#promptCard').hidden = isCall() || sc !== 'recording' || !S.prompts || !prompts().length;
     $('#startBtn').disabled = !streamOk();
     $('#teamField').hidden = !t.teamField;
     const nm = ($('#guestName').value || '').trim();
@@ -351,7 +371,7 @@
     $('#logoBox').hidden = !logo || S.theme === 'party';
     $('#ovLogo').hidden = !logo; if (logo) $('#ovLogo').src = logo;
     $('#badge').hidden = S.theme !== 'party'; $('#badge').textContent = S.eventName + (S.eventDate ? ' · ' + S.eventDate : '');
-    $('#eventBox').hidden = S.theme === 'party';
+    $('#eventBox').hidden = S.theme === 'party' || isCall();
     $('#stageText').innerHTML = fillHtml(t.stageText);
     $('#heroArt').innerHTML = (window.GUESTBOOK_ART || {})[t.art] || '';
     $('#lead').textContent = fill(t.lead);
@@ -364,8 +384,102 @@
     $('#promptLab').textContent = S.theme === 'party' ? 'Stuck? Try this' : 'Need an idea?';
     $('#nextLabel').textContent = S.theme === 'party' ? 'Shuffle' : 'Next'; $('#nextIcon').setAttribute('href', S.theme === 'party' ? '#i-dice' : '#i-arrow');
     loadLogo();
+    applyCall();
     refresh();
   }
+
+  // ---------- "The Call" style ----------
+  const hostVideo = $('#hostVideo');
+  const G = { kind: '', url: '' }; // the hosts' greeting: '' | 'video' | 'image'
+  const callQs = () => { if (!S.prompts) return []; const own = String(S.promptsText || '').trim(); return own ? own.split('\n').map((x) => fill(x.trim())).filter(Boolean).slice(0, 9) : tr('qs'); };
+  const setTurn = (deg) => { $('.dial-plate').style.transform = 'rotate(' + deg + 'deg)'; };
+  const setLamps = (n) => $$('.hole').forEach((h, i) => h.classList.toggle('lit', i < n)); // time passing, one lamp per tenth
+  const phoneNear = () => !REMOTE && S.pickup && S.pickup !== 'off';
+
+  function remoteLink() {
+    const u = new URL(location.href); u.hash = '';
+    u.search = isCall() ? '?' + new URLSearchParams({ remote: '1', t: 'call', c: S.callColour, l: lang, e: S.eventName, s: S.subtitle, a: S.audience, w: S.caller }) : '?remote=1';
+    return u.toString();
+  }
+  function applyCall() {
+    const on = isCall();
+    document.body.dataset.colour = S.callColour;
+    document.documentElement.lang = on ? { en: 'en', ms: 'ms', zh: 'zh-Hans' }[lang] : 'en';
+    $('#dial').hidden = !on;
+    // Shared buttons and labels: translated for The Call, put back for the other styles
+    $$('[data-t]').forEach((el) => { if (el.dataset.std === undefined) el.dataset.std = el.textContent; el.textContent = on ? tr(el.dataset.t) : el.dataset.std; });
+    $('#guestName').placeholder = on ? tr('namePh') : 'Optional';
+    if (!REMOTE) qrInto($('#remoteQr'), remoteLink());
+    if (!on) { hostVideo.pause(); return; }
+    $('#lead').textContent = tr(phoneNear() ? 'subPhone' : 'sub');
+    $('#remoteTitle').textContent = tr('remoteTitle'); $('#remoteText').textContent = tr('remoteText'); $('#shareNote').textContent = tr('share', who());
+    $('#consentText').textContent = tr('consent'); $('#consentHint').textContent = tr('consentHint', who());
+    $('#langs').innerHTML = Object.entries(CALL.langs).map(([k, l]) => '<button type="button" data-lang="' + k + '" aria-pressed="' + (k === lang) + '">' + l + '</button>').join('');
+    drawQuestions(); drawHost();
+  }
+  function drawQuestions() {
+    const qs = callQs();
+    $('#qList').innerHTML = qs.map((q, i) => [String(i + 1), q]).concat([['0', tr('any')]]).map(([d, q]) => '<button type="button" data-digit="' + d + '"><i>' + d + '</i><span>' + esc(q) + '</span></button>').join('');
+  }
+  function refreshCall() {
+    const dialing = state.screen === 'dial', n = callQs().length;
+    $$('.hole').forEach((h) => { const d = +h.dataset.digit; h.classList.toggle('off', dialing && d > n); h.tabIndex = dialing && d <= n ? 0 : -1; h.setAttribute('aria-hidden', String(!dialing)); });
+    $$('#qList button').forEach((b) => { b.disabled = !streamOk(); b.classList.toggle('picked', !!state.spin && b.dataset.digit === state.digit); });
+    $('#callQ').textContent = state.question || '';
+    if (state.screen === 'welcome') ringHost(); else if (state.screen !== 'greet') hostVideo.pause();
+  }
+
+  // Greeting: silent loop while ringing, then once with sound when the guest answers
+  async function loadGreeting() {
+    if (G.url.startsWith('blob:')) URL.revokeObjectURL(G.url);
+    G.kind = ''; G.url = '';
+    let blob = null; try { if (!REMOTE) blob = await CALL.greeting.get(); } catch (e) {}
+    if (blob) { G.kind = blob.type.startsWith('image/') ? 'image' : 'video'; G.url = URL.createObjectURL(blob); }
+    else if ((C.call || {}).greetingUrl) { G.url = C.call.greetingUrl; G.kind = /\.(png|jpe?g|webp|gif)$/i.test(G.url) ? 'image' : 'video'; }
+    drawHost();
+  }
+  function drawHost() {
+    $('#hostNone').toggleAttribute('hidden', !!G.kind);
+    $('#hostImg').hidden = G.kind !== 'image'; if (G.kind === 'image') $('#hostImg').src = G.url;
+    hostVideo.hidden = G.kind !== 'video';
+    if (G.kind === 'video') { if (hostVideo.dataset.src !== G.url) { hostVideo.dataset.src = G.url; hostVideo.src = G.url; } if (state.screen === 'welcome') ringHost(); }
+    else { hostVideo.removeAttribute('src'); hostVideo.dataset.src = ''; }
+    $('#greetNone').hidden = !!G.kind; $('#greetVideo').hidden = G.kind !== 'video'; $('#greetImg').hidden = G.kind !== 'image'; $('#greetClear').hidden = !G.url.startsWith('blob:');
+    if (G.kind === 'video') { if ($('#greetVideo').getAttribute('src') !== G.url) $('#greetVideo').src = G.url; } else $('#greetVideo').removeAttribute('src');
+    if (G.kind === 'image') $('#greetImg').src = G.url;
+  }
+  function ringHost() { if (!isCall() || G.kind !== 'video') return; hostVideo.onended = hostVideo.onerror = null; hostVideo.muted = true; hostVideo.loop = true; if (hostVideo.paused) { const p = hostVideo.play(); if (p && p.catch) p.catch(() => {}); } }
+  function toDial() { if (state.screen !== 'greet') return; hostVideo.onended = hostVideo.onerror = null; clearTimer('cd'); hostVideo.pause(); show('dial'); }
+  // iPads only let sound start from a tap, so the clips that play later are unlocked here
+  const unlockClips = () => Object.values(clips).forEach((c) => { c.muted = true; const p = c.play(); const off = () => { if (c.muted) { c.pause(); try { c.currentTime = 0; } catch (e) {} c.muted = false; } }; if (p && p.then) p.then(off, off); else off(); });
+  $('#answerBtn').addEventListener('click', () => {
+    sfxCtx(); unlockClips(); M.error = null;
+    if (G.kind === 'video') {
+      show('greet');
+      hostVideo.loop = false; hostVideo.muted = false; try { hostVideo.currentTime = 0; } catch (e) {}
+      hostVideo.onended = toDial; hostVideo.onerror = toDial;
+      const p = hostVideo.play(); if (p && p.catch) p.catch(toDial);
+      clearTimer('cd'); timers.cd = setTimeout(toDial, 120000);
+    } else show('dial');
+    ensureStream().then(refresh);
+  });
+  $('#skipGreet').addEventListener('click', toDial);
+  $('#langs').addEventListener('click', (e) => { const b = e.target.closest('[data-lang]'); if (b) setLang(b.dataset.lang); });
+  function setLang(l) { if (!CALL.strings[l] || l === lang) return; lang = l; applyCall(); refresh(); const b = $('#langs [data-lang="' + l + '"]'); if (b && state.screen === 'welcome') b.focus({ preventScroll: true }); }
+  function dialDigit(d) {
+    if (state.screen === 'welcome') { $('#answerBtn').click(); return; }
+    if (state.screen !== 'dial' || state.spin || !streamOk()) return;
+    const qs = callQs(); if (d !== '0' && +d > qs.length) return;
+    sfxCtx();
+    state.question = d === '0' ? tr('any') : qs[+d - 1]; state.digit = d; state.spin = true; refresh();
+    const calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!calm) setTurn(CALL.turn(d));
+    clearTimer('cd');
+    timers.cd = setTimeout(() => { setTurn(0); timers.cd = setTimeout(() => { if (state.screen === 'dial') beepThen(record); }, calm ? 100 : 750); }, calm ? 400 : 700);
+  }
+  $('#qList').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) dialDigit(b.dataset.digit); });
+  CALL.buildDial($('#dial'), dialDigit);
+  setInterval(() => { if (isCall() && S.ringSound && state.screen === 'welcome' && !document.hidden && $('#staffLayer').hidden && $('#pinLayer').hidden && sfx && sfx.state === 'running') play('ring', true); }, 20000);
 
   $('#ctaBtn').addEventListener('click', async () => { sfxCtx(); show('ready'); M.error = null; await ensureStream(); refresh(); });
   $('#retryBtn').addEventListener('click', () => { M.camId = ''; M.micId = ''; M.error = null; ensureStream(true); });
@@ -391,7 +505,7 @@
     show('countdown');
     const beep = () => {
       if (state.screen !== 'countdown') return;
-      cue('beep', 'Beep!');
+      cue('beep', 'Beep!'); if (isCall()) $('#title').textContent = tr('beep');
       $$('#callSteps li').forEach((li, i) => { li.className = i === 2 ? 'on' : 'done'; });
       play('go', true); // always play the beep, even if the other sounds are switched off
       clearTimer('cd'); timers.cd = setTimeout(() => { if (state.screen === 'countdown') then(); }, 650);
@@ -438,16 +552,17 @@
   function drawOverlay(ctx, w, h) {
     if (!S.overlay) return;
     const kind = T().overlay, u = Math.min(w, h) / 100, ac = accent();
+    const back = isCall() ? CALL.colours[S.callColour].shell : 'rgba(15,23,42,0.86)', face = isCall() ? '"Unbounded", "Schibsted Grotesk", sans-serif' : '"Schibsted Grotesk", sans-serif';
     ctx.save(); ctx.textBaseline = 'middle';
     if (kind === 'lowerthird') {
-      const titleFont = '700 ' + (u * 4.4).toFixed(1) + 'px "Schibsted Grotesk", sans-serif', subFont = '500 ' + (u * 2.8).toFixed(1) + 'px "Schibsted Grotesk", sans-serif';
+      const titleFont = '700 ' + (u * (isCall() ? 3.7 : 4.4)).toFixed(1) + 'px ' + face, subFont = '500 ' + (u * 2.8).toFixed(1) + 'px "Schibsted Grotesk", sans-serif';
       ctx.font = titleFont; const tw = ctx.measureText(S.eventName).width;
       ctx.font = subFont; const sw = S.subtitle ? ctx.measureText(S.subtitle).width : 0;
       const lh = u * 9, lw = logoImg ? Math.min(u * 26, lh * (logoImg.width / logoImg.height || 1)) : 0;
       const pad = u * 3, gap = logoImg ? u * 2.5 : 0, bar = u * 1.2;
       const bw = bar + pad + lw + gap + Math.max(tw, sw) + pad, bh = u * 14;
       const x = u * 4, y = h - bh - u * 4;
-      ctx.fillStyle = 'rgba(15,23,42,0.86)'; rr(ctx, x, y, bw, bh, u * 1.4); ctx.fill();
+      ctx.fillStyle = back; rr(ctx, x, y, bw, bh, u * 1.4); ctx.fill();
       ctx.fillStyle = ac; ctx.fillRect(x, y, bar, bh);
       if (logoImg) try { ctx.drawImage(logoImg, x + bar + pad, y + (bh - lh) / 2, lw, lh); } catch (e) {}
       const tx = x + bar + pad + lw + gap;
@@ -521,7 +636,8 @@
       const el = (Date.now() - state.t0) / 1000, left = Math.max(0, max - el), sec = Math.ceil(left);
       const warn = S.remindAt > 0 && S.remindAt < max && left <= S.remindAt;
       $('#timer').textContent = fmt(el); $('#recPillText').textContent = 'REC ' + fmt(el);
-      $('#remaining').textContent = fmt(left) + ' left';
+      $('#remaining').textContent = isCall() ? tr('left', fmt(left)) : fmt(left) + ' left';
+      if (isCall()) { setLamps(Math.min(10, Math.floor((el / max) * 10) + 1)); $('#callWarn').hidden = !warn; $('#callWarn').textContent = tr('warn', sec); }
       $('#timer').classList.toggle('warn', warn); $('#remaining').classList.toggle('warn', warn); $('#progress').classList.toggle('warn', warn);
       $('#progress > div').style.width = Math.min(100, (el / max) * 100).toFixed(1) + '%';
       $('#warnBanner').hidden = !warn; $('#warnText').textContent = sec === 1 ? '1 second left' : sec + ' seconds left · wrap up';
@@ -550,7 +666,8 @@
   const pv = $('#playVideo');
   function drawPlay() {
     const on = !pv.paused && !pv.ended, t = pv.ended ? 0 : pv.currentTime || 0;
-    $('#playBtn').classList.toggle('playing', on); $('#playBtn').setAttribute('aria-label', on ? 'Pause' : 'Play your message');
+    $('#playBtn').classList.toggle('playing', on); $('#playBtn').setAttribute('aria-label', isCall() ? tr(on ? 'pause' : 'play') : on ? 'Pause' : 'Play your message');
+    if (isCall() && state.screen === 'review') setLamps(on || t ? Math.min(10, Math.floor((t / Math.max(0.1, state.duration)) * 10) + 1) : 0);
     $('#playBar').style.setProperty('--p', Math.min(100, (t / Math.max(0.1, state.duration)) * 100).toFixed(1));
     $('#playTime').textContent = fmt(t) + ' / ' + fmt(state.duration);
   }
@@ -566,7 +683,7 @@
     try { localStorage.setItem(todayKey(), String((+localStorage.getItem(todayKey()) || 0) + 1)); } catch (e) {}
     state.lastId = item.id;
     const link = new URL('copy.html', location.href);
-    link.search = new URLSearchParams({ i: item.id, r: 'video', f: item.ext, k: 'video', n: item.name }).toString();
+    link.search = new URLSearchParams(Object.assign({ i: item.id, r: 'video', f: item.ext, k: 'video', n: item.name }, isCall() ? { t: 'call', c: S.callColour, l: lang, e: S.eventName, a: S.audience } : {})).toString();
     qrInto($('#copyQr'), link.toString());
     setUpload(navigator.onLine ? 'uploading' : 'waiting', 0);
     if (!S.kiosk || REMOTE) stopStream();
@@ -575,7 +692,7 @@
     let closingDone = !S.hostMessages;
     playClip(clips.close, () => { closingDone = true; });
     let left = S.thanksSeconds;
-    const tick = () => { $('#backIn').textContent = 'Back to the start in ' + left + ' second' + (left === 1 ? '' : 's'); if (left <= 0 && closingDone) reset(); else left = Math.max(0, left - 1); };
+    const tick = () => { $('#backIn').textContent = isCall() ? tr('backIn', left) : 'Back to the start in ' + left + ' second' + (left === 1 ? '' : 's'); if (left <= 0 && closingDone) reset(); else left = Math.max(0, left - 1); };
     tick(); clearTimer('home'); timers.home = setInterval(tick, 1000);
   });
   function setUpload(status, extra) {
@@ -585,6 +702,7 @@
     else if (status === 'waiting') { card.classList.add('warn'); use.setAttribute('href', '#i-wifioff'); $('#uploadTitle').textContent = 'Saved safely on this device'; $('#uploadText').textContent = 'No Wi-Fi right now. It uploads automatically when the connection is back — your QR code will work then.'; }
     else if (status === 'failed') { card.classList.add('warn'); use.setAttribute('href', '#i-alert'); $('#uploadTitle').textContent = 'Saved on this device'; $('#uploadText').textContent = 'It couldn’t be uploaded (' + (extra || 'error') + '). Staff can still save it from the staff panel.'; }
     else { use.setAttribute('href', '#i-up'); $('#uploadTitle').textContent = 'Uploading… ' + (extra || 0) + '%'; $('#uploadText').textContent = 'You can scan the code already — it opens once the upload finishes.'; }
+    if (isCall()) { const k = { done: 'upDone', waiting: 'upWait', failed: 'upFail' }[status] || 'up'; $('#uploadTitle').textContent = tr(k, extra || 0); $('#uploadText').textContent = tr(k + 'X', who()); }
   }
   listeners.add((id, status, extra) => { if (id === state.lastId && state.screen === 'thanks') setUpload(status, extra); });
 
@@ -597,6 +715,8 @@
     state.blob = null; M.error = null;
     $('#guestName').value = ''; $('#guestTeam').value = ''; $('#consentShare').checked = false;
     if (!S.kiosk || REMOTE) stopStream();
+    state.question = ''; state.digit = '';
+    if (lang !== S.lang) { lang = S.lang; applyCall(); }
     show('welcome');
   }
 
@@ -613,7 +733,7 @@
   }, true);
   setInterval(() => {
     if (!S.kiosk || REMOTE) return;
-    if (['ready', 'pickup', 'review'].includes(state.screen) && $('#staffLayer').hidden && Date.now() - lastTap > S.idleSeconds * 1000) reset();
+    if (['ready', 'dial', 'pickup', 'review'].includes(state.screen) && $('#staffLayer').hidden && Date.now() - lastTap > S.idleSeconds * 1000) reset();
   }, 5000);
   window.addEventListener('beforeunload', (e) => { if (S.kiosk && !REMOTE) { e.preventDefault(); e.returnValue = ''; } });
   document.addEventListener('contextmenu', (e) => { if (S.kiosk && !REMOTE) e.preventDefault(); });
@@ -648,6 +768,8 @@
 
   // ---------- Staff panel ----------
   const SEGS = {
+    callColour: Object.entries(CALL.colours).map(([k, c]) => [k, c.label]),
+    lang: Object.entries(CALL.langs),
     maxSeconds: [[30, '30 s'], [60, '1 min'], [90, '1.5 min'], [120, '2 min'], [180, '3 min']],
     pickup: [['off', 'Off'], ['tap', 'Until they tap'], [3, '3 s'], [5, '5 s']],
     remindAt: [[0, 'Off'], [5, '5 s'], [10, '10 s'], [15, '15 s'], [30, '30 s']],
@@ -659,16 +781,17 @@
     corporate: 'background:#1E293B;color:#fff;font:700 24px "Schibsted Grotesk",sans-serif',
     party: 'background:#FFD23F;color:#1B1030;font:800 26px "Bricolage Grotesque",sans-serif',
     wedding: 'background:#EFD8DD;color:#4F1A2C;font:italic 600 28px "Cormorant Garamond",serif',
+    call: 'background:#0F544D;color:#F6F5EC;font:700 21px "Unbounded",sans-serif',
     custom: 'background:#F1F5F9;color:#475569;font:700 24px "Schibsted Grotesk",sans-serif',
   };
   const COLOURS = ['#2459D6', '#0F766E', '#7C3AED', '#C2410C', '#D81B6A', '#7A2B45', '#0F172A'];
   function buildStaff() {
-    $('#themeCards').innerHTML = Object.entries(THEMES).map(([k, t]) => '<button type="button" data-theme-pick="' + k + '"><span class="sw" style=\'' + SAMPLE[k] + '\'>' + esc(t.label.split(' ')[0]) + '</span><b>' + esc(t.label) + '</b><small>' + esc(t.blurb) + '</small></button>').join('');
+    $('#themeCards').innerHTML = Object.entries(THEMES).map(([k, t]) => '<button type="button" data-theme-pick="' + k + '"><span class="sw" style=\'' + SAMPLE[k] + '\'>' + esc(k === 'call' ? t.label : t.label.split(' ')[0]) + '</span><b>' + esc(t.label) + '</b><small>' + esc(t.blurb) + '</small></button>').join('');
     $('#themeCards').addEventListener('click', (e) => { const b = e.target.closest('[data-theme-pick]'); if (!b) return; S.theme = b.dataset.themePick; saveSettings(); applyTheme(); renderStaff(!String(S.promptsText || '').trim()); });
     $$('[data-seg]').forEach((el) => {
       const k = el.dataset.seg; el.setAttribute('role', 'group');
       el.innerHTML = SEGS[k].map(([v, l]) => '<button type="button" data-v="' + v + '">' + l + '</button>').join('');
-      el.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; const v = b.dataset.v; S[k] = isNaN(+v) ? v : +v; saveSettings(); renderStaff(); applyTheme(); });
+      el.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; const v = b.dataset.v; S[k] = isNaN(+v) ? v : +v; if (k === 'lang') lang = v; saveSettings(); renderStaff(); applyTheme(); });
     });
     $('#swatches').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; S.accent = b.dataset.c; saveSettings(); applyTheme(); renderStaff(); });
     $('#swatches').addEventListener('input', (e) => { if (e.target.type === 'color') { S.accent = e.target.value; saveSettings(); applyTheme(); renderStaff(); } });
@@ -692,13 +815,24 @@
     });
     $('#logoClear').addEventListener('click', () => { S.logo = ''; saveSettings(); applyTheme(); renderStaff(); });
     $('#savePin').addEventListener('click', () => { const v = $('#newPin').value; if (!/^\d{4}$/.test(v)) { $('#pinMsg').textContent = 'The PIN must be exactly 4 digits.'; return; } S.pin = v; saveSettings(); $('#newPin').value = ''; $('#pinMsg').textContent = 'PIN changed on this device.'; });
+    $('#greetFile').addEventListener('change', async (e) => {
+      const f = e.target.files && e.target.files[0]; e.target.value = ''; if (!f) return;
+      const msg = $('#greetMsg');
+      if (!/^(video|image)\//.test(f.type)) { msg.textContent = 'Please choose a video or a photo.'; return; }
+      if (f.size > 200 * 1048576) { msg.textContent = 'That file is ' + sizeLabel(f.size) + '. Please choose one under 200 MB.'; return; }
+      msg.textContent = 'Saving the greeting…';
+      try { await CALL.greeting.set(new Blob([await f.arrayBuffer()], { type: f.type })); await loadGreeting(); msg.textContent = 'Greeting saved on this device. Press play to check it.'; }
+      catch (err) { msg.textContent = 'The greeting could not be saved. Check the free storage on this device.'; }
+    });
+    $('#greetClear').addEventListener('click', async () => { try { await CALL.greeting.clear(); } catch (e) {} await loadGreeting(); $('#greetMsg').textContent = 'Greeting removed.'; });
     $('#uploadNow').addEventListener('click', async () => { for (const i of await Q.all()) if (i.status === 'failed') { i.status = ''; await Q.put(i); } U.kick(); });
-    $('#closeStaff').addEventListener('click', () => { $('#staffLayer').hidden = true; });
+    $('#closeStaff').addEventListener('click', () => { $('#staffLayer').hidden = true; $('#greetVideo').pause(); if (state.screen === 'welcome') show('welcome'); });
     $('#openCheck').addEventListener('click', openCheck);
   }
   function openStaff() { $('#staffLayer').hidden = false; renderStaff(true); listDevices().catch(() => {}); }
   async function renderStaff(fillPrompts) {
     if ($('#staffLayer').hidden) return;
+    $('#callCard').hidden = !isCall(); $('#swatches').parentElement.hidden = isCall();
     $$('[data-theme-pick]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.themePick === S.theme)));
     $$('[data-seg]').forEach((el) => $$('button', el).forEach((b) => b.setAttribute('aria-pressed', String(String(S[el.dataset.seg]) === b.dataset.v))));
     const cols = [T().accent].concat(COLOURS.filter((c) => c.toLowerCase() !== T().accent.toLowerCase()));
@@ -789,10 +923,10 @@
   // ---------- Start ----------
   function init() {
     // Load the fonts used by the overlay that is drawn into the videos
-    if (document.fonts && document.fonts.load) ['700 20px "Schibsted Grotesk"', '500 20px "Schibsted Grotesk"', '800 20px "Bricolage Grotesque"', 'italic 600 20px "Cormorant Garamond"', '500 20px "DM Sans"'].forEach((f) => document.fonts.load(f).catch(() => {}));
+    if (document.fonts && document.fonts.load) ['700 20px "Schibsted Grotesk"', '500 20px "Schibsted Grotesk"', '800 20px "Bricolage Grotesque"', 'italic 600 20px "Cormorant Garamond"', '500 20px "DM Sans"', '700 20px "Unbounded"'].forEach((f) => document.fonts.load(f).catch(() => {}));
     applyTheme(); buildStaff();
-    if (REMOTE) { $('#remoteCard').hidden = true; }
-    else { const u = new URL(location.href); u.search = '?remote=1'; u.hash = ''; qrInto($('#remoteQr'), u.toString()); }
+    if (REMOTE) $('#remoteCard').hidden = true;
+    loadGreeting();
     show('welcome');
     listDevices().catch(() => {});
     U.kick();

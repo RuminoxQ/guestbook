@@ -6,7 +6,7 @@ window.GUESTBOOK_CONFIG = {
   cloudName: 'whgs8x00',
   uploadPreset: 'guestbook_kiosk',
 
-  // Event type: 'corporate' | 'party' | 'wedding' | 'custom'
+  // Event type: 'corporate' | 'party' | 'wedding' | 'call' | 'custom'
   theme: 'corporate',
 
   // Event details shown on screen and saved into each video
@@ -19,6 +19,14 @@ window.GUESTBOOK_CONFIG = {
 
   // Leave empty to use the theme's built-in questions, or write your own list
   prompts: [],
+
+  // Only used by the style called "The Call"
+  call: {
+    caller: '',            // who is ringing, e.g. "Aina & Daniel"; empty = same as audience
+    colour: 'jade',        // 'jade' | 'tomato' | 'midnight'
+    language: 'en',        // first language: 'en' | 'ms' | 'zh' (guests can switch)
+    greetingUrl: '',       // e.g. "assets/greeting.mp4" to use one greeting on every device and phone
+  },
 
   // Defaults for each device. Staff can change these per device in the Staff panel.
   defaults: {
