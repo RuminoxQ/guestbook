@@ -1,9 +1,21 @@
+/* Fonts are stored with the guestbook, so it looks right even on slow or missing Wi-Fi. */
+@font-face { font-family: 'Schibsted Grotesk'; font-style: normal; font-weight: 400 900; font-display: swap; src: url(assets/fonts/schibsted-grotesk-latin-ext-wght-normal.woff2) format('woff2'); unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+@font-face { font-family: 'Schibsted Grotesk'; font-style: normal; font-weight: 400 900; font-display: swap; src: url(assets/fonts/schibsted-grotesk-latin-wght-normal.woff2) format('woff2'); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family: 'Bricolage Grotesque'; font-style: normal; font-weight: 200 800; font-display: swap; src: url(assets/fonts/bricolage-grotesque-latin-ext-wght-normal.woff2) format('woff2'); unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+@font-face { font-family: 'Bricolage Grotesque'; font-style: normal; font-weight: 200 800; font-display: swap; src: url(assets/fonts/bricolage-grotesque-latin-wght-normal.woff2) format('woff2'); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family: 'DM Sans'; font-style: normal; font-weight: 100 1000; font-display: swap; src: url(assets/fonts/dm-sans-latin-ext-wght-normal.woff2) format('woff2'); unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+@font-face { font-family: 'DM Sans'; font-style: normal; font-weight: 100 1000; font-display: swap; src: url(assets/fonts/dm-sans-latin-wght-normal.woff2) format('woff2'); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family: 'Cormorant Garamond'; font-style: normal; font-weight: 500 700; font-display: swap; src: url(assets/fonts/cormorant-garamond-latin-ext-600-normal.woff2) format('woff2'); unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+@font-face { font-family: 'Cormorant Garamond'; font-style: normal; font-weight: 500 700; font-display: swap; src: url(assets/fonts/cormorant-garamond-latin-600-normal.woff2) format('woff2'); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family: 'Cormorant Garamond'; font-style: italic; font-weight: 500 700; font-display: swap; src: url(assets/fonts/cormorant-garamond-latin-ext-600-italic.woff2) format('woff2'); unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+@font-face { font-family: 'Cormorant Garamond'; font-style: italic; font-weight: 500 700; font-display: swap; src: url(assets/fonts/cormorant-garamond-latin-600-italic.woff2) format('woff2'); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+
 /* ---------- Theme tokens ---------- */
 :root, [data-theme="corporate"], [data-theme="custom"] {
   --bg: #F6F7F9; --surface: #FFFFFF; --ink: #0F172A; --muted: #475569; --line: #E2E8F0; --line2: #CBD5E1;
   --soft: #EEF3FF; --accent: #2459D6; --on-accent: #FFFFFF; --stage: #1E293B;
-  --head: 'Space Grotesk', Inter, system-ui, sans-serif; --body: Inter, system-ui, sans-serif;
-  --r: 12px; --btn-r: 10px; --title-w: 700; --title-size: 44px;
+  --head: 'Schibsted Grotesk', system-ui, sans-serif; --body: 'Schibsted Grotesk', system-ui, sans-serif;
+  --r: 12px; --btn-r: 12px; --title-w: 800; --title-size: 50px; --poster: var(--accent); --on-poster: #FFFFFF;
   --shadow: 0 10px 24px rgba(15,23,42,.14); --bd: 1px solid var(--line); --btn-bd: 0;
   --ok: #047857; --okbg: #ECFDF5; --warn: #92400E; --warnbg: #FFFBEB; --fs: 1;
 }
@@ -11,16 +23,16 @@
   --bg: #FFF5E1; --surface: #FFFFFF; --ink: #1B1030; --muted: #4B3F5C; --line: #1B1030; --line2: #1B1030;
   --soft: #FFFFFF; --accent: #D81B6A; --on-accent: #FFFFFF; --stage: #2A1F3D; --sun: #FFD23F; --lime: #C8F26B; --blue: #3B3BE0;
   --head: 'Bricolage Grotesque', 'DM Sans', system-ui, sans-serif; --body: 'DM Sans', system-ui, sans-serif;
-  --r: 24px; --btn-r: 999px; --title-w: 800; --title-size: 60px;
+  --r: 24px; --btn-r: 999px; --title-w: 800; --title-size: 60px; --poster: #3B3BE0; --on-poster: #FFFFFF;
   --shadow: 4px 4px 0 #1B1030; --bd: 3px solid #1B1030; --btn-bd: 3px solid #1B1030;
   --ok: #15803D; --okbg: #FFFFFF; --warn: #92400E; --warnbg: #FFFFFF;
 }
 [data-theme="wedding"] {
-  --bg: #FBF6F0; --surface: #FFFFFF; --ink: #2B2220; --muted: #6E5A54; --line: #E4D6CC; --line2: #D9C8BD;
-  --soft: #F4DED6; --accent: #A8473C; --on-accent: #FFFFFF; --stage: #2B2220;
+  --bg: #F6F1F2; --surface: #FFFFFF; --ink: #2C1620; --muted: #6B525C; --line: #E3D5DA; --line2: #CDB9C0;
+  --soft: #EFD8DD; --accent: #7A2B45; --on-accent: #FFFFFF; --stage: #2C1620; --poster: #EFD8DD; --on-poster: #4F1A2C;
   --head: 'Cormorant Garamond', Georgia, serif; --body: 'DM Sans', system-ui, sans-serif;
-  --r: 16px; --btn-r: 999px; --title-w: 600; --title-size: 50px;
-  --shadow: 0 10px 24px rgba(168,71,60,.22); --bd: 1px solid var(--line); --btn-bd: 0;
+  --r: 16px; --btn-r: 999px; --title-w: 600; --title-size: 58px;
+  --shadow: 0 10px 24px rgba(122,43,69,.2); --bd: 1px solid var(--line); --btn-bd: 0;
   --ok: #3F7A57; --okbg: #E4EFE6; --warn: #A35A12; --warnbg: #FBEBD7;
 }
 body.big { --fs: 1.3; --muted: #1F2937; --line: #0F172A; --line2: #0F172A; }
@@ -50,7 +62,7 @@ body.big .panel { flex-basis: 520px; width: 520px; }
 [data-theme="party"] .panel { background: transparent; border: 0; padding: 4px 8px 8px 4px; flex-basis: 470px; width: 470px; }
 
 [data-theme="wedding"] .app { padding: 40px; gap: 40px; }
-[data-theme="wedding"] .frame { padding: 14px 14px 0; background: #fff; border-radius: 10px; box-shadow: 0 24px 60px rgba(90,50,40,.14), 0 2px 6px rgba(90,50,40,.08); }
+[data-theme="wedding"] .frame { padding: 14px 14px 0; background: #fff; border-radius: 10px; box-shadow: 0 24px 60px rgba(80,30,48,.14), 0 2px 6px rgba(80,30,48,.08); }
 [data-theme="wedding"] .stage { border-radius: 4px; }
 [data-theme="wedding"] .caption { display: flex; flex: 0 0 auto; height: 58px; align-items: center; justify-content: space-between; gap: 12px; padding: 0 6px; }
 [data-theme="wedding"] .caption .who { min-width: 0; font-family: var(--head); font-style: italic; font-weight: 600; font-size: 26px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -66,13 +78,10 @@ body.big .panel { flex-basis: 520px; width: 520px; }
   [data-theme="wedding"] .frame { padding: 8px 8px 0; }
   [data-theme="wedding"] .caption { height: 40px; }
   [data-theme="wedding"] .caption .who { font-size: 19px; }
-  .panel, [data-theme] .panel { flex: 0 1 auto; width: 100%; max-height: 56%; border-left: 0; padding: 18px 18px 14px; }
+  .panel, [data-theme] .panel { flex: 0 1 auto; width: 100%; max-height: 62%; border-left: 0; padding: 18px 18px 14px; }
   [data-theme="party"] .panel, [data-theme="wedding"] .panel { padding: 6px 6px 6px 2px; }
   .panel-inner { gap: 14px; min-height: 0; }
   .title { font-size: calc(var(--title-size) * .66 * var(--fs)) !important; }
-  .stage-text { font-size: 30px !important; }
-  [data-theme="wedding"] .stage-text { font-size: 40px !important; }
-  .countdown { font-size: 140px !important; }
   .final-num { font-size: 72px !important; }
   .howto, .lead.hide-portrait { display: none !important; }
   .grow { margin-top: 0; }
@@ -80,18 +89,45 @@ body.big .panel { flex-basis: 520px; width: 520px; }
   .lower-third b { font-size: 14px; }
 }
 
+/* A tablet standing upright: read from an arm's length away, so everything is larger. */
+@media (orientation: portrait) and (min-width: 700px) {
+  body { --fs: 1.16; }
+  [data-theme="corporate"] .panel, [data-theme="custom"] .panel { padding: 26px 32px 24px; }
+  [data-theme="party"] .app, [data-theme="wedding"] .app { padding: 24px; gap: 24px; }
+  [data-theme="party"] .panel, [data-theme="wedding"] .panel { padding: 4px 8px 8px 4px; }
+  .panel-inner { gap: 20px; flex: 1 0 auto; }
+  /* Same height on every screen, so buttons stay in one place */
+  .panel, [data-theme] .panel { min-height: 49%; }
+  .grow { margin-top: auto; }
+  .hero .art svg { transform: scale(.8); transform-origin: 100% 0; }
+  .title { font-size: calc(var(--title-size) * .86 * var(--fs)) !important; }
+}
+
 /* ---------- Stage layers ---------- */
 .stage video.live, .stage .playback { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .stage video.live.mirror { transform: scaleX(-1); }
-.stage .playback { object-fit: contain; background: var(--stage); }
+body[data-screen="review"] .stage, .thanks-layer { background: var(--poster); }
+.stage .playback { inset: 0; margin: auto; width: auto; height: auto; max-width: calc(100% - 48px); max-height: calc(100% - 120px); object-fit: contain; border-radius: 14px; }
+[data-theme="party"] .stage .playback { border: 3px solid var(--ink); border-radius: 20px; }
+.copy-wrap .stage .playback { width: 100%; height: 100%; max-width: none; max-height: none; border-radius: 0; border: 0; }
+.play-btn { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: transparent; display: flex; align-items: center; justify-content: center; }
+.play-btn span { width: 104px; height: 104px; border-radius: 50%; background: #fff; color: var(--accent); display: flex; align-items: center; justify-content: center; box-shadow: 0 10px 40px rgba(0,0,0,.35); }
+[data-theme="party"] .play-btn span { border: 3px solid var(--ink); background: var(--sun); color: var(--ink); box-shadow: 5px 5px 0 var(--ink); }
+.play-btn svg { margin-left: 6px; }
+.play-btn.playing span { visibility: hidden; }
+.play-bar { position: absolute; left: 24px; right: 24px; bottom: 24px; display: flex; align-items: center; gap: 14px; color: var(--on-poster); font-weight: 600; font-size: 15px; pointer-events: none; }
+.play-bar i { flex: 1 1 auto; height: 6px; border-radius: 3px; background: color-mix(in srgb, currentColor 28%, transparent); overflow: hidden; }
+.play-bar i::after { content: ''; display: block; height: 100%; width: calc(var(--p, 0) * 1%); background: currentColor; }
 .layer { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; padding: 28px; text-align: center; }
-.placeholder-person { position: absolute; inset: 0; display: flex; align-items: flex-end; justify-content: center; pointer-events: none; }
-.placeholder-person svg { width: min(460px, 70%); height: auto; margin-bottom: -12%; }
-.stage-text { margin: 0; color: #fff; font-family: var(--head); font-weight: 700; font-size: 56px; line-height: 1.05; letter-spacing: -.02em; text-shadow: 0 2px 24px rgba(0,0,0,.35); }
-[data-theme="party"] .stage-text { display: none; }
-.hero-card { position: absolute; inset: 0; background: rgba(15,23,42,.25); }
-[data-theme="wedding"] .hero-card { background: var(--soft); }
-[data-theme="wedding"] .stage-text { color: var(--ink); font-style: italic; font-weight: 600; font-size: 80px; line-height: 1; text-shadow: none; position: relative; }
+/* Welcome poster: art and big words; with the camera already on, the words sit over the live picture. */
+.hero { background: var(--poster); color: var(--on-poster); align-items: flex-start; justify-content: flex-end; padding: 44px; text-align: left; }
+.hero .art { position: absolute; inset: 0; pointer-events: none; }
+.hero .art svg { width: 100%; height: 100%; display: block; }
+.hero.live { background: linear-gradient(to top, rgba(0,0,0,.72), rgba(0,0,0,.28) 42%, transparent 66%); color: #fff; }
+.hero.live .art { display: none; }
+.stage-text { position: relative; margin: 0; font-family: var(--head); font-weight: 800; font-size: clamp(38px, 7.6cqw, 92px); line-height: .98; letter-spacing: -.035em; }
+.stage { container-type: inline-size; }
+[data-theme="wedding"] .stage-text { font-style: italic; font-weight: 600; font-size: clamp(46px, 11cqw, 116px); line-height: .9; letter-spacing: -.03em; }
 .chip-ready { position: absolute; top: 24px; left: 24px; display: flex; align-items: center; gap: 8px; height: 32px; padding: 0 12px; border-radius: 8px; background: rgba(15,23,42,.7); color: #fff; font-weight: 600; font-size: 13px; }
 .chip-ready i { width: 8px; height: 8px; border-radius: 50%; background: #22C55E; }
 [data-theme="party"] .chip-ready, [data-theme="wedding"] .chip-ready { display: none; }
@@ -107,39 +143,54 @@ body.big .panel { flex-basis: 520px; width: 520px; }
 .lower-third span { display: block; font-size: 12px; color: rgba(255,255,255,.75); }
 .banner { position: absolute; left: 50%; bottom: 22px; transform: translateX(-50%) rotate(-2deg); display: flex; align-items: center; gap: 10px; padding: 10px 20px; border: 3px solid #1B1030; border-radius: 16px; background: var(--accent); color: #fff; font: 800 24px var(--head); white-space: nowrap; box-shadow: 4px 4px 0 #1B1030; pointer-events: none; max-width: calc(100% - 40px); overflow: hidden; }
 .banner svg { color: #FFD23F; flex: 0 0 auto; }
-.names-pill { position: absolute; left: 20px; bottom: 20px; display: flex; align-items: center; gap: 10px; padding: 8px 14px; border-radius: 12px; background: rgba(43,34,32,.55); color: #FBF6F0; pointer-events: none; }
+.names-pill { position: absolute; left: 20px; bottom: 20px; display: flex; align-items: center; gap: 10px; padding: 8px 14px; border-radius: 12px; background: rgba(44,22,32,.62); color: #FBF6F0; pointer-events: none; }
 .names-pill b { font: italic 600 20px 'Cormorant Garamond', Georgia, serif; }
 .names-pill span { font-size: 12px; }
 
-.thanks-layer { background: var(--soft); color: var(--ink); gap: 26px; }
-[data-theme="party"] .thanks-layer { background: var(--blue); color: #fff; }
-.thanks-layer h2 { margin: 0; font-family: var(--head); font-weight: var(--title-w); font-size: 56px; line-height: 1; letter-spacing: -.02em; }
-[data-theme="party"] .thanks-layer h2 { font-size: 72px; }
-[data-theme="wedding"] .thanks-layer h2 { font-style: italic; font-size: 64px; }
+.thanks-layer { color: var(--on-poster); gap: 30px; }
+.thanks-layer h2 { margin: 0; font-family: var(--head); font-weight: var(--title-w); font-size: clamp(40px, 9cqw, 84px); line-height: 1; letter-spacing: -.035em; text-wrap: balance; }
+[data-theme="wedding"] .thanks-layer h2 { font-style: italic; font-size: clamp(56px, 13cqw, 116px); }
 .done-dot { width: 64px; height: 64px; border-radius: 50%; background: var(--accent); color: #fff; display: flex; align-items: center; justify-content: center; }
-[data-theme="party"] .done-dot { display: none; }
-.qr-card { display: flex; align-items: center; gap: 22px; padding: 20px 24px; border-radius: 16px; background: #fff; color: var(--ink); box-shadow: 0 12px 32px rgba(15,23,42,.12); text-align: left; max-width: calc(100% - 20px); }
-[data-theme="party"] .qr-card { border: 3px solid #1B1030; border-radius: 24px; box-shadow: 6px 6px 0 #1B1030; transform: rotate(-2deg); }
-.qr-card .qr svg { display: block; width: min(180px, 26vh); height: auto; }
-.qr-card b { display: block; font: 700 22px/1.2 var(--head); }
-.qr-card span { display: block; font-size: 14px; line-height: 1.5; color: var(--muted); max-width: 220px; margin-top: 6px; }
+.qr-card { display: flex; flex-direction: column; align-items: center; gap: 14px; padding: 22px 26px 24px; border-radius: 20px; background: #fff; color: var(--ink); text-align: center; }
+[data-theme="party"] .qr-card { border: 3px solid var(--ink); border-radius: 28px; box-shadow: 7px 7px 0 var(--ink); transform: rotate(-2deg); }
+.qr-card .qr svg { display: block; width: min(270px, 30vh, 56cqw); height: auto; }
+.qr-card b { display: block; font: 700 26px/1.2 var(--head); }
+.qr-card span { display: block; font-size: 15px; line-height: 1.45; color: var(--muted); max-width: 270px; margin-top: 6px; text-wrap: balance; }
 .error-layer { background: var(--bg); color: var(--ink); text-align: left; }
 .error-layer .box { max-width: 440px; display: flex; flex-direction: column; gap: 12px; align-items: flex-start; }
 .error-layer h3 { margin: 0; font: 700 28px var(--head); }
 .error-layer p { margin: 0; color: var(--muted); line-height: 1.55; }
 .busy { color: #E2E8F0; position: absolute; margin: 0; }
-.countdown { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; background: rgba(15,23,42,.35); font: 800 220px var(--head); color: #fff; pointer-events: none; }
-.countdown.cd-text { font-size: 64px; padding: 0 24px; text-align: center; line-height: 1.05; }
-@media (orientation: portrait), (max-width: 900px) { .countdown.cd-text { font-size: 40px !important; } }
-[data-theme="party"] .countdown { -webkit-text-stroke: 6px #1B1030; background: transparent; }
-[data-theme="wedding"] .countdown { font-style: italic; font-weight: 700; }
-.pill { position: absolute; top: 20px; left: 20px; display: flex; align-items: center; gap: 8px; height: 36px; padding: 0 14px; border-radius: 8px; background: #DC2626; color: #fff; font-weight: 700; font-size: 14px; letter-spacing: .04em; }
+
+/* Cue bar: pick up, listen, beep. It sits below the face so guests can still see themselves. */
+.cue { position: absolute; left: 0; right: 0; bottom: 0; display: flex; align-items: center; gap: 26px; min-height: 148px; padding: 22px 32px; background: var(--accent); color: #fff; pointer-events: none; }
+.cue-text { font: 800 clamp(30px, 6.6cqw, 62px)/1 var(--head); letter-spacing: -.03em; text-wrap: balance; }
+[data-theme="wedding"] .cue-text { font-style: italic; font-weight: 600; font-size: clamp(38px, 8.4cqw, 76px); }
+[data-theme="party"] .cue { left: 24px; right: 24px; bottom: 28px; border: 3px solid var(--ink); border-radius: 26px; background: var(--sun); color: var(--ink); box-shadow: 6px 6px 0 var(--ink); transform: rotate(-1.5deg); }
+.cue-ic { flex: 0 0 auto; width: 104px; height: 104px; display: flex; align-items: center; justify-content: center; }
+.cue-ic > * { display: none; }
+.cue[data-cue="pickup"] .cue-phone { display: block; width: 104px; height: 104px; overflow: visible; }
+.cue-phone .handset { transform-origin: 50% 60%; animation: lift 1.8s cubic-bezier(.3,0,.2,1) infinite; }
+@keyframes lift { 0%, 18% { transform: none; } 55%, 82% { transform: translateY(-13px) rotate(-14deg); } 100% { transform: none; } }
+.cue[data-cue="listen"] .cue-wave { display: flex; align-items: center; gap: 8px; height: 76px; }
+.cue-wave i { width: 11px; height: 100%; border-radius: 6px; background: currentColor; transform: scaleY(.3); animation: wave .9s ease-in-out infinite alternate; }
+.cue-wave i:nth-child(2) { animation-delay: -.5s; } .cue-wave i:nth-child(3) { animation-delay: -.2s; } .cue-wave i:nth-child(4) { animation-delay: -.75s; } .cue-wave i:nth-child(5) { animation-delay: -.35s; }
+@keyframes wave { to { transform: scaleY(1); } }
+.cue[data-cue="beep"] { background: var(--rec); color: #fff; }
+.cue[data-cue="beep"] .cue-beep { display: block; width: 46px; height: 46px; border-radius: 50%; background: #fff; animation: beep .65s ease-out; }
+@keyframes beep { from { box-shadow: 0 0 0 0 rgba(255,255,255,.75); } to { box-shadow: 0 0 0 34px rgba(255,255,255,0); } }
+
+/* On-air frame: lights with the beep and stays on until recording stops. */
+:root { --rec: #E0202F; }
+.stage::after { content: ''; position: absolute; inset: 0; border: 10px solid var(--rec); border-radius: inherit; pointer-events: none; opacity: 0; }
+body[data-screen="recording"] .stage::after, .stage:has(.cue[data-cue="beep"]:not([hidden]))::after { opacity: 1; }
+.pill { position: absolute; top: 26px; left: 26px; display: flex; align-items: center; gap: 8px; height: 36px; padding: 0 14px; border-radius: 8px; background: var(--rec); color: #fff; font-weight: 700; font-size: 14px; letter-spacing: .04em; }
 .pill.light { background: rgba(255,255,255,.95); color: #0F172A; letter-spacing: 0; }
 [data-theme="party"] .pill { border: 3px solid #1B1030; border-radius: 999px; background: #fff; color: #1B1030; }
 .rec-dot { width: 9px; height: 9px; border-radius: 50%; background: #fff; animation: blink 1s steps(2) infinite; }
 [data-theme="party"] .rec-dot { background: var(--accent); }
 @keyframes blink { 50% { opacity: .3; } }
-.warn-banner { position: absolute; top: 20px; right: 20px; display: flex; align-items: center; gap: 8px; padding: 10px 14px; border-radius: 8px; background: #FEF3C7; color: #78350F; font-weight: 600; font-size: 15px; }
+.warn-banner { position: absolute; top: 26px; right: 26px; display: flex; align-items: center; gap: 8px; padding: 10px 14px; border-radius: 8px; background: #FEF3C7; color: #78350F; font-weight: 700; font-size: 18px; }
 [data-theme="party"] .warn-banner { border: 3px solid #1B1030; border-radius: 999px; background: #FFD23F; color: #1B1030; }
 .final-num { position: absolute; right: 28px; top: 70px; font: 800 110px/1 var(--head); color: #fff; text-shadow: 0 4px 24px rgba(0,0,0,.5); pointer-events: none; }
 
@@ -148,42 +199,51 @@ body.big .panel { flex-basis: 520px; width: 520px; }
 .logo { display: flex; align-items: center; min-height: 40px; }
 .logo img { max-height: 44px; max-width: 180px; object-fit: contain; }
 .logo .ph { display: flex; align-items: center; justify-content: center; width: 132px; height: 40px; border: 1.5px dashed #94A3B8; border-radius: 8px; color: #94A3B8; font-weight: 600; font-size: 12px; letter-spacing: .08em; }
-.badge { padding: 8px 16px; border: 3px solid #1B1030; border-radius: 999px; background: var(--lime, #C8F26B); font: 800 14px var(--head); text-transform: uppercase; max-width: 70%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.badge { padding: 8px 16px; border: 3px solid #1B1030; border-radius: 999px; background: var(--lime, #C8F26B); font: 800 16px var(--head); max-width: 70%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .iconbtns { display: flex; gap: 8px; margin-left: auto; }
 .iconbtn { width: 44px; height: 44px; flex: 0 0 auto; border-radius: var(--btn-r); border: var(--bd); background: var(--surface); color: var(--ink); display: flex; align-items: center; justify-content: center; padding: 0; }
 [data-theme="party"] .iconbtn { width: 48px; height: 48px; border-radius: 50%; }
 [data-theme="wedding"] .iconbtn { border-radius: 50%; }
 .iconbtn[aria-pressed="true"] { background: var(--ink); color: var(--surface); border-color: var(--ink); }
-.eyebrow { margin: 0; font-weight: 600; font-size: 13px; letter-spacing: .04em; color: var(--accent); text-transform: uppercase; }
-[data-theme="wedding"] .eyebrow { font-weight: 700; font-size: 12px; letter-spacing: .16em; }
-.title { margin: 8px 0 0; font-family: var(--head); font-weight: var(--title-w); font-size: calc(var(--title-size) * var(--fs)); line-height: 1.02; letter-spacing: -.02em; }
-[data-theme="party"] .title { line-height: .95; margin-top: 0; }
-[data-theme="wedding"] .title { letter-spacing: -.01em; }
-.lead { margin: 0; line-height: 1.55; color: var(--muted); }
-.small { font-size: 13px; line-height: 1.45; color: var(--muted); margin: 0; }
+.event { min-width: 0; line-height: 1.25; }
+.event b { display: block; font: 700 calc(18px * var(--fs))/1.2 var(--head); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.event span { display: block; font-size: calc(14px * var(--fs)); color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+[data-theme="wedding"] .event b { font-size: calc(26px * var(--fs)); font-weight: 600; }
+.eyebrow { margin: 0; font-weight: 600; font-size: 15px; color: var(--accent); }
+.title { margin: 0; text-wrap: balance; font-family: var(--head); font-weight: var(--title-w); font-size: calc(var(--title-size) * var(--fs)); line-height: 1; letter-spacing: -.035em; }
+[data-theme="party"] .title { line-height: .95; }
+[data-theme="wedding"] .title { letter-spacing: -.02em; line-height: .95; }
+.lead { margin: 0; font-size: calc(17px * var(--fs)); line-height: 1.5; color: var(--muted); text-wrap: pretty; }
+.small { font-size: calc(13.5px * var(--fs)); line-height: 1.45; color: var(--muted); margin: 0; }
 .stack { display: flex; flex-direction: column; gap: 12px; }
 .grow { margin-top: auto; }
-.btn { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: calc(56px * var(--fs)); padding: 0 22px; border-radius: var(--btn-r); border: var(--btn-bd); background: var(--accent); color: var(--on-accent); font-weight: 600; font-size: calc(16px * var(--fs)); text-decoration: none; text-align: center; }
-[data-theme="party"] .btn { font-weight: 700; box-shadow: var(--shadow); min-height: calc(60px * var(--fs)); }
-[data-theme="wedding"] .btn { box-shadow: var(--shadow); min-height: calc(60px * var(--fs)); }
+.btn { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: calc(62px * var(--fs)); padding: 0 22px; border-radius: var(--btn-r); border: var(--btn-bd); background: var(--accent); color: var(--on-accent); font-weight: 700; font-size: calc(18px * var(--fs)); text-decoration: none; text-align: center; }
+[data-theme="party"] .btn { font-weight: 700; box-shadow: var(--shadow); min-height: calc(64px * var(--fs)); }
+[data-theme="wedding"] .btn { box-shadow: var(--shadow); min-height: calc(64px * var(--fs)); }
 .btn.secondary { background: var(--surface); color: var(--ink); border: 1px solid var(--line2); box-shadow: none; }
 [data-theme="party"] .btn.secondary { border: 3px solid #1B1030; box-shadow: var(--shadow); }
 .btn.dark { background: var(--ink); color: var(--surface); }
-.btn.ghost { min-height: 44px; background: transparent; color: var(--muted); border: 0; box-shadow: none; padding: 0 8px; font-size: 14px; }
+.btn.ghost { white-space: nowrap; min-height: 44px; background: transparent; color: var(--muted); border: 0; box-shadow: none; padding: 0 8px; font-size: 14px; }
 .btn.sm { min-height: 44px; font-size: 14px; padding: 0 16px; }
+.btn, .cta, .iconbtn { transition: transform .12s ease-out, box-shadow .12s ease-out; }
+.btn:active:not(:disabled), .cta:active, .iconbtn:active { transform: scale(.98); }
+[data-theme="party"] .btn:active:not(:disabled) { transform: translate(4px, 4px); box-shadow: 0 0 0 var(--ink); }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+.rec-mark { width: 16px; height: 16px; flex: 0 0 auto; border-radius: 50%; background: #fff; }
 .btn:disabled { opacity: .45; cursor: default; }
-.cta { display: flex; align-items: center; gap: 18px; width: 100%; padding: 22px; border-radius: 14px; border: 0; background: var(--accent); color: var(--on-accent); text-align: left; box-shadow: var(--shadow); }
-.cta .ic { width: 60px; height: 60px; flex: 0 0 auto; border-radius: 50%; background: #fff; color: var(--accent); display: flex; align-items: center; justify-content: center; }
+.cta { display: flex; align-items: center; gap: 20px; width: 100%; padding: 24px 22px; border-radius: 16px; border: 0; background: var(--accent); color: var(--on-accent); text-align: left; box-shadow: var(--shadow); }
+.cta .ic { width: 68px; height: 68px; flex: 0 0 auto; border-radius: 50%; background: #fff; display: flex; align-items: center; justify-content: center; }
+.cta .ic::before { content: ''; width: 46%; height: 46%; border-radius: 50%; background: var(--rec); box-shadow: 0 0 0 5px #fff, 0 0 0 7px var(--rec); }
 .cta .t { flex: 1 1 auto; display: flex; flex-direction: column; gap: 4px; }
 .cta b { font: 700 calc(24px * var(--fs))/1.1 var(--head); }
-.cta small { font-size: 14px; opacity: .9; }
+.cta small { font-size: calc(15px * var(--fs)); }
 [data-theme="party"] .cta { border: 3px solid #1B1030; border-radius: 28px; box-shadow: 6px 6px 0 #1B1030; transform: rotate(-1.5deg); }
 [data-theme="party"] .cta .ic { width: 72px; height: 72px; border: 3px solid #1B1030; color: #1B1030; }
 [data-theme="party"] .cta b { font-weight: 800; font-size: calc(32px * var(--fs)); }
 [data-theme="party"] .cta .arrow { display: none; }
 [data-theme="wedding"] .cta { border-radius: 999px; padding: 14px 22px 14px 14px; }
 [data-theme="wedding"] .cta .ic { width: 52px; height: 52px; }
-[data-theme="wedding"] .cta b { font: 600 calc(19px * var(--fs)) var(--body); }
+[data-theme="wedding"] .cta b { font: 700 calc(19px * var(--fs)) var(--body); }
 .chips { display: flex; flex-wrap: wrap; gap: 10px; }
 .chips span { padding: 8px 14px; border: 3px solid #1B1030; border-radius: 999px; font: 800 14px var(--head); background: #fff; }
 .chips span:nth-child(1) { background: var(--sun, #FFD23F); }
@@ -191,49 +251,57 @@ body.big .panel { flex-basis: 520px; width: 520px; }
 .howto { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
 .howto li { display: flex; gap: 12px; align-items: flex-start; }
 .howto li > span { width: 26px; height: 26px; flex: 0 0 auto; border-radius: 50%; background: var(--soft); color: var(--accent); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 13px; }
-.howto b { display: block; font-weight: 600; font-size: 15px; }
-.howto small { display: block; font-size: 13px; color: var(--muted); }
+.howto b { display: block; font-weight: 700; font-size: 16px; }
+.howto small { display: block; font-size: 14px; color: var(--muted); }
 [data-theme="party"] .howto { display: none; }
+.callsteps { list-style: none; counter-reset: c; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.callsteps li { counter-increment: c; display: flex; align-items: center; gap: 14px; padding: 12px 14px; border-radius: var(--r); font-size: calc(18px * var(--fs)); font-weight: 600; color: var(--muted); }
+.callsteps li::before { content: counter(c); width: 1.9em; height: 1.9em; flex: 0 0 auto; border-radius: 50%; border: 2px solid var(--line2); display: flex; align-items: center; justify-content: center; font-size: .85em; }
+.callsteps li.on { background: var(--soft); color: var(--ink); }
+.callsteps li.on::before { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.callsteps li.done::before { content: '✓'; border-color: var(--accent); color: var(--accent); }
+[data-theme="party"] .callsteps li.on { border: 3px solid var(--ink); box-shadow: var(--shadow); }
+[data-theme="party"] .callsteps li::before { border-color: var(--ink); }
 .remote-card { display: flex; align-items: center; gap: 14px; padding: 14px; border-radius: var(--r); background: var(--bg); }
 [data-theme="party"] .remote-card { background: #fff; border: 3px solid #1B1030; border-radius: 20px; box-shadow: var(--shadow); }
 [data-theme="wedding"] .remote-card { background: #fff; border: 1px solid var(--line); }
 .remote-card .qr svg { display: block; width: 72px; height: 72px; }
-.remote-card b { display: block; font-size: 15px; }
-.remote-card span { display: block; font-size: 13px; color: var(--muted); }
+.remote-card b { display: block; font-size: calc(16px * var(--fs)); }
+.remote-card span { display: block; font-size: calc(14px * var(--fs)); color: var(--muted); }
 .steps { display: flex; gap: 8px; }
-.steps div { flex: 1 1 0; display: flex; flex-direction: column; gap: 6px; font-weight: 600; font-size: 12px; color: var(--muted); }
+.steps div { flex: 1 1 0; display: flex; flex-direction: column; gap: 7px; font-weight: 600; font-size: calc(13px * var(--fs)); color: var(--muted); }
 .steps div::before { content: ''; height: 4px; border-radius: 2px; background: var(--line); }
 [data-theme="party"] .steps div::before { height: 10px; border: 2px solid #1B1030; background: #fff; }
 .steps div.on, .steps div.done { color: var(--ink); }
 .steps div.on::before, .steps div.done::before { background: var(--accent); }
 .timer-row { display: flex; align-items: baseline; justify-content: space-between; }
-.timer { font: 700 64px/1 var(--head); font-variant-numeric: tabular-nums; }
-.remaining { font-weight: 600; font-size: 15px; color: var(--muted); }
+.timer { font: 800 calc(76px * var(--fs))/1 var(--head); letter-spacing: -.04em; font-variant-numeric: lining-nums; }
+.remaining { font-weight: 600; font-size: calc(17px * var(--fs)); color: var(--muted); }
 .timer.warn, .remaining.warn { color: #B45309; }
-.progress { height: 6px; border-radius: 3px; background: var(--line); overflow: hidden; }
+.progress { height: 8px; border-radius: 4px; background: var(--line); overflow: hidden; }
 [data-theme="party"] .progress { height: 16px; border: 3px solid #1B1030; background: #fff; border-radius: 999px; }
 .progress > div { height: 100%; width: 0; background: var(--accent); }
 .progress.warn > div { background: #F59E0B; }
 .meter { display: grid; grid-template-columns: repeat(20, minmax(0, 1fr)); gap: 3px; height: 12px; }
 .meter i { border-radius: 6px; background: var(--line); }
 [data-theme="party"] .meter i { background: #fff; border: 2px solid #1B1030; border-radius: 4px; }
-[data-theme="wedding"] .meter i { background: #EADBD1; }
-.prompt { display: flex; flex-direction: column; gap: 12px; padding: 20px; border-radius: var(--r); background: var(--soft); border: 1px solid #D6E2FF; }
+[data-theme="wedding"] .meter i { background: #E3D0D6; }
+.prompt { display: flex; flex-direction: column; gap: 12px; padding: 20px; border-radius: var(--r); background: var(--soft); }
 [data-theme="party"] .prompt { background: var(--lime, #C8F26B); border: 3px solid #1B1030; box-shadow: var(--shadow); transform: rotate(-1deg); }
 [data-theme="wedding"] .prompt { border: 0; }
-.prompt .lab { font-weight: 700; font-size: 12px; letter-spacing: .08em; color: var(--accent); text-transform: uppercase; }
+.prompt .lab { font-weight: 700; font-size: calc(15px * var(--fs)); color: var(--accent); }
 [data-theme="party"] .prompt .lab { color: #1B1030; }
-.prompt .q { margin: 0; font: 600 calc(24px * var(--fs))/1.25 var(--head); }
+.prompt .q { margin: 0; font: 700 calc(27px * var(--fs))/1.15 var(--head); letter-spacing: -.02em; text-wrap: balance; }
 [data-theme="party"] .prompt .q { font-weight: 800; font-size: calc(28px * var(--fs)); line-height: 1.1; }
 [data-theme="wedding"] .prompt .q { font-style: italic; font-size: calc(30px * var(--fs)); line-height: 1.1; }
 .prompt .row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-label.field { display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600; color: var(--ink); }
-.field input, .field select, .field textarea { min-height: 48px; padding: 0 14px; border: 1px solid var(--line2); border-radius: 10px; background: #fff; color: var(--ink); font-weight: 500; font-size: calc(15px * var(--fs)); }
+label.field { display: flex; flex-direction: column; gap: 6px; font-size: calc(14px * var(--fs)); font-weight: 600; color: var(--ink); }
+.field input, .field select, .field textarea { min-height: calc(50px * var(--fs)); padding: 0 14px; border: 1px solid var(--line2); border-radius: 10px; background: #fff; color: var(--ink); font-weight: 500; font-size: calc(15px * var(--fs)); }
 [data-theme="party"] .field input, [data-theme="party"] .field select { border: 3px solid #1B1030; border-radius: 16px; }
 .field textarea { padding: 10px 14px; min-height: 150px; resize: vertical; line-height: 1.5; }
-.check { display: flex; gap: 12px; align-items: flex-start; padding: 14px; border-radius: 10px; border: 1px solid var(--line); font-size: 14px; line-height: 1.45; cursor: pointer; font-weight: 500; }
+.check { display: flex; gap: 12px; align-items: flex-start; padding: 14px; border-radius: 10px; border: 1px solid var(--line2); font-size: calc(15px * var(--fs)); line-height: 1.4; cursor: pointer; font-weight: 500; }
 [data-theme="party"] .check { border: 3px solid #1B1030; border-radius: 16px; background: #fff; }
-.check input { width: 20px; height: 20px; margin: 1px 0 0; flex: 0 0 auto; accent-color: var(--accent); }
+.check input { width: 24px; height: 24px; margin: 1px 0 0; flex: 0 0 auto; accent-color: var(--accent); }
 .check small { display: block; color: var(--muted); font-weight: 400; }
 details.devices summary { cursor: pointer; font-weight: 600; font-size: 14px; color: var(--muted); list-style: none; display: flex; align-items: center; gap: 8px; min-height: 40px; }
 details.devices summary::-webkit-details-marker { display: none; }
@@ -247,20 +315,19 @@ details.devices .stack { gap: 10px; }
 .status-card.warn { background: var(--warnbg); border-color: #FDE68A; }
 .status-card.warn .ic, .status-card.warn b { color: var(--warn); }
 [data-theme="party"] .status-card.ok, [data-theme="party"] .status-card.warn { border-color: #1B1030; }
-.status-card b { display: block; font-size: 15px; }
-.status-card span { display: block; font-size: 14px; line-height: 1.45; color: var(--muted); margin-top: 3px; }
-.ring-text { display: flex; align-items: center; gap: 10px; font-size: 14px; color: var(--muted); }
+.status-card b { display: block; font-size: calc(17px * var(--fs)); }
+.status-card span { display: block; font-size: calc(15px * var(--fs)); line-height: 1.45; color: var(--muted); margin-top: 3px; }
+.ring-text { display: flex; align-items: center; gap: 10px; font-size: calc(15px * var(--fs)); color: var(--muted); }
 
 /* Hidden staff corner */
 .staff-corner { position: fixed; top: 0; left: 0; width: 72px; height: 72px; z-index: 50; }
 
 /* ---------- Overlays (PIN, staff, device check) — always in the neutral style ---------- */
-.overlay { position: fixed; inset: 0; z-index: 100; background: rgba(15,23,42,.62); display: flex; align-items: center; justify-content: center; padding: 20px; font-family: Inter, system-ui, sans-serif; color: #0F172A; --ink: #0F172A; --muted: #475569; --line: #E2E8F0; --line2: #CBD5E1; --surface: #fff; --head: 'Space Grotesk', Inter, sans-serif; --btn-r: 10px; --btn-bd: 0; --bd: 1px solid #E2E8F0; --shadow: none; --title-w: 700; --fs: 1; font-size: 16px; }
+.overlay { position: fixed; inset: 0; z-index: 100; background: rgba(15,23,42,.62); display: flex; align-items: center; justify-content: center; padding: 20px; font-family: 'Schibsted Grotesk', system-ui, sans-serif; color: #0F172A; --ink: #0F172A; --muted: #475569; --line: #E2E8F0; --line2: #CBD5E1; --surface: #fff; --head: 'Schibsted Grotesk', sans-serif; --btn-r: 10px; --btn-bd: 0; --bd: 1px solid #E2E8F0; --shadow: none; --title-w: 700; --fs: 1; font-size: 16px; }
 .overlay.full { background: #fff; display: block; overflow-y: auto; padding: 0; }
 .overlay .btn { min-height: 44px; box-shadow: none; border: 0; border-radius: 10px; font-weight: 600; transform: none; }
 .overlay .btn.secondary { border: 1px solid #CBD5E1; }
 .overlay .title { font-family: var(--head); font-size: 36px; font-weight: 700; margin-top: 4px; }
-.overlay .eyebrow { font-family: Inter, sans-serif; font-weight: 600; font-size: 13px; letter-spacing: .04em; }
 .overlay .field input, .overlay .field select, .overlay .field textarea { border: 1px solid #CBD5E1; border-radius: 10px; }
 .pin-card { width: 380px; max-width: 100%; padding: 28px 28px 20px; border-radius: 24px; background: #fff; display: flex; flex-direction: column; align-items: center; gap: 12px; box-shadow: 0 30px 80px rgba(0,0,0,.35); }
 .pin-card h2 { margin: 0; font: 700 30px var(--head); }
@@ -350,3 +417,49 @@ details.devices .stack { gap: 10px; }
 .copy-wrap .stage { aspect-ratio: 4 / 3; flex: none; }
 .copy-wrap .title { font-size: 34px; }
 .empty { padding: 48px 20px; text-align: center; color: var(--muted); border: 1px dashed var(--line2); border-radius: 18px; }
+
+/* Short camera area: keep the cue bar and the QR card compact */
+@media (orientation: portrait) and (min-width: 700px) {
+  .cue { min-height: 116px; padding: 12px 26px; }
+  .cue-ic { width: 84px; height: 84px; }
+  .cue[data-cue="pickup"] .cue-phone { width: 84px; height: 84px; }
+  .cue[data-cue="listen"] .cue-wave { height: 60px; }
+  [data-theme="party"] .cue { bottom: 18px; }
+  [data-theme="party"] .panel-inner { gap: 16px; }
+  .thanks-layer { gap: 20px; padding: 20px; }
+  .thanks-layer h2 { font-size: 60px; }
+  .qr-card { padding: 16px 22px 18px; gap: 10px; }
+  .qr-card .qr svg { width: min(230px, 19vh); }
+}
+/* Guests' own phones */
+@media (max-width: 699px) {
+  .cue { min-height: 82px; padding: 10px 18px; gap: 16px; }
+  .cue-ic { width: 54px; height: 54px; }
+  .cue[data-cue="listen"] .cue-wave { height: 44px; gap: 5px; }
+  .cue-wave i { width: 7px; }
+  .cue[data-cue="beep"] .cue-beep { width: 30px; height: 30px; }
+  .cue-text { font-size: 27px !important; }
+  .stage::after { border-width: 6px; }
+  .hero { padding: 26px 22px; }
+  .play-btn span { width: 72px; height: 72px; }
+  .play-btn svg { width: 32px; height: 32px; }
+  .stage .playback { max-width: calc(100% - 32px); max-height: calc(100% - 76px); margin-top: 16px; }
+  .play-bar { left: 16px; right: 16px; bottom: 14px; }
+  .panel, [data-theme] .panel { max-height: 68%; }
+  .panel-inner { gap: 12px; }
+  .timer { font-size: 46px; }
+  .prompt { padding: 14px 16px; gap: 6px; }
+  .prompt .q { font-size: 21px !important; }
+  body[data-screen="recording"] .toprow:first-child, body[data-screen="review"] .panel-inner > .toprow, body[data-screen="recording"] .panel .meter, body[data-screen="review"] .panel-inner > .lead { display: none; }
+  .thanks-layer { gap: 12px; padding: 14px; }
+  .thanks-layer h2 { font-size: 32px !important; }
+  .qr-card { padding: 12px 18px; gap: 6px; }
+  .qr-card .qr svg { width: min(170px, 19vh); }
+  .qr-card b { font-size: 19px; }
+  .qr-card span { font-size: 13px; margin-top: 2px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition: none !important; }
+  .cue-wave i { transform: scaleY(.7); }
+}

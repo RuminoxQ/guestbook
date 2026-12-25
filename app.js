@@ -17,7 +17,7 @@
   let saved = {};
   try { saved = JSON.parse(localStorage.getItem(STORE_KEY) || '{}'); } catch (e) {}
   const S = Object.assign({}, base, REMOTE ? {} : saved);
-  if (REMOTE) S.kiosk = false;
+  if (REMOTE) { S.kiosk = false; S.pickup = 'off'; } // guests on their own phone have no handset to pick up
   if (!THEMES[S.theme]) S.theme = 'corporate';
   const saveSettings = () => { if (REMOTE) return; try { localStorage.setItem(STORE_KEY, JSON.stringify(S)); } catch (e) { alert('Could not save settings — the logo may be too large.'); } };
   const T = () => THEMES[S.theme] || THEMES.corporate;
@@ -39,6 +39,7 @@
   const todayKey = () => 'guestbook.count.' + new Date().toISOString().slice(0, 10);
   const cap = (s) => s ? s.charAt(0).toUpperCase() + s.slice(1) : s;
   const fill = (s) => String(s || '').replace(/\{audience\}/g, S.audience).replace(/\{Audience\}/g, cap(S.audience)).replace(/\{event\}/g, S.eventName);
+  const fillHtml = (s) => String(s || '').replace(/\{audience\}/g, esc(S.audience)).replace(/\{Audience\}/g, esc(cap(S.audience)));
   const esc = (s) => String(s || '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const timers = {};
   const clearTimer = (k) => { if (timers[k]) { clearTimeout(timers[k]); clearInterval(timers[k]); timers[k] = null; } };
@@ -297,7 +298,7 @@
 
   function titleFor(sc) {
     const t = T();
-    return { welcome: t.title, ready: t.readyTitle, pickup: 'Pick up the phone', countdown: 'Listen for the beep', recording: t.recordingTitle, review: t.reviewTitle, thanks: fill(t.thanksTitle) }[sc] || '';
+    return { welcome: t.title, ready: t.readyTitle, pickup: 'Pick up the phone', countdown: 'Listen for the beep', recording: t.recordingTitle, review: t.reviewTitle, thanks: fillHtml(t.thanksTitle) }[sc] || '';
   }
   function show(screen) {
     state.screen = screen;
@@ -313,23 +314,25 @@
     const hasVideo = !!(M.stream && M.stream.getVideoTracks().length);
     const liveScreen = LIVE_SCREENS.includes(sc);
     live.hidden = !(hasVideo && (liveScreen || (sc === 'welcome' && S.theme !== 'wedding')));
+    $('#heroLayer').classList.toggle('live', !live.hidden);
     $('#playVideo').hidden = sc !== 'review';
     $('#chipReady').hidden = !(hasVideo && (sc === 'welcome' || sc === 'ready'));
     $('#errorLayer').hidden = !(M.error && liveScreen && !hasVideo);
-    const showOv = S.overlay && (sc === 'welcome' || liveScreen);
+    const showOv = S.overlay && (sc === 'ready' || sc === 'recording');
     $('#ovLower').hidden = !(showOv && t.overlay === 'lowerthird');
     $('#ovBanner').hidden = !(showOv && t.overlay === 'sticker');
-    $('#ovNames').hidden = !(showOv && t.overlay === 'names' && sc !== 'welcome');
+    $('#ovNames').hidden = !(showOv && t.overlay === 'names');
     $('#recPill').hidden = sc !== 'recording';
-    $('#countdown').hidden = !['pickup', 'countdown'].includes(sc);
+    $('#cue').hidden = !['pickup', 'countdown'].includes(sc);
+    $$('#callSteps li').forEach((li) => { const k = li.dataset.call; li.className = k === sc ? 'on' : k === 'pickup' && sc === 'countdown' ? 'done' : ''; if (k === 'pickup') li.hidden = !S.pickup || S.pickup === 'off'; });
     if (sc !== 'recording') { $('#warnBanner').hidden = true; $('#finalNum').hidden = true; }
     $('#promptCard').hidden = sc !== 'recording' || !S.prompts || !prompts().length;
     $('#startBtn').disabled = !streamOk();
     $('#teamField').hidden = !t.teamField;
     const nm = ($('#guestName').value || '').trim();
     $('#caption').textContent = nm ? 'From ' + nm : 'A note for ' + S.audience;
-    $('#limitHint').textContent = 'Up to ' + maxLabel() + (S.remindAt > 0 && S.remindAt < S.maxSeconds ? ' · reminder at ' + S.remindAt + ' s left' : '');
-    $('#ctaSub').textContent = 'Up to ' + maxLabel() + ' · camera and microphone';
+    $('#limitHint').textContent = 'Up to ' + maxLabel();
+    $('#ctaSub').textContent = 'Up to ' + maxLabel();
   }
 
   function applyTheme() {
@@ -348,9 +351,9 @@
     $('#logoBox').hidden = !logo || S.theme === 'party';
     $('#ovLogo').hidden = !logo; if (logo) $('#ovLogo').src = logo;
     $('#badge').hidden = S.theme !== 'party'; $('#badge').textContent = S.eventName + (S.eventDate ? ' · ' + S.eventDate : '');
-    $('#eyebrow').hidden = S.theme === 'party';
-    $('#eyebrow').textContent = S.theme === 'wedding' ? S.eventName + ' · Guestbook' : S.eventName + (S.subtitle ? ' · ' + S.subtitle : '');
-    $('#stageText').innerHTML = t.stageText;
+    $('#eventBox').hidden = S.theme === 'party';
+    $('#stageText').innerHTML = fillHtml(t.stageText);
+    $('#heroArt').innerHTML = (window.GUESTBOOK_ART || {})[t.art] || '';
     $('#lead').textContent = fill(t.lead);
     $('#ctaText').textContent = t.cta;
     $('#chips').innerHTML = t.chips.map((c) => '<span>' + esc(c) + '</span>').join(''); $('#chips').hidden = !t.chips.length;
@@ -359,7 +362,7 @@
     $('#consentText').textContent = fill(t.consent); $('#consentHint').textContent = fill(t.consentHint);
     $('#thanksStage').textContent = fill(t.thanksStage);
     $('#promptLab').textContent = S.theme === 'party' ? 'Stuck? Try this' : 'Need an idea?';
-    $('#nextLabel').textContent = S.theme === 'party' ? 'Shuffle' : 'Next';
+    $('#nextLabel').textContent = S.theme === 'party' ? 'Shuffle' : 'Next'; $('#nextIcon').setAttribute('href', S.theme === 'party' ? '#i-dice' : '#i-arrow');
     loadLogo();
     refresh();
   }
@@ -382,15 +385,16 @@
 
   // ---------- Countdown & host message ----------
   // "Please leave your message after the beep" → beep → recording starts once the beep has finished.
+  const cue = (kind, text) => { $('#cue').dataset.cue = kind; $('#cueText').textContent = text; };
   function beepThen(then) {
+    cue('listen', 'Speak after the beep');
     show('countdown');
-    const cd = $('#countdown');
-    cd.classList.add('cd-text'); cd.textContent = 'Speak after the beep';
     const beep = () => {
       if (state.screen !== 'countdown') return;
-      cd.textContent = 'Beep!';
+      cue('beep', 'Beep!');
+      $$('#callSteps li').forEach((li, i) => { li.className = i === 2 ? 'on' : 'done'; });
       play('go', true); // always play the beep, even if the other sounds are switched off
-      clearTimer('cd'); timers.cd = setTimeout(() => { if (state.screen === 'countdown') { cd.classList.remove('cd-text'); then(); } }, 650);
+      clearTimer('cd'); timers.cd = setTimeout(() => { if (state.screen === 'countdown') then(); }, 650);
     };
     if (S.hostMessages) playClip(clips.beep, beep);
     else { clearTimer('cd'); timers.cd = setTimeout(beep, 900); }
@@ -399,9 +403,8 @@
   // the message plays, either until they tap "I'm holding the phone" or for a few seconds.
   function pickupThen(then) {
     if (!S.pickup || S.pickup === 'off') { then(); return; }
+    cue('pickup', 'Pick up the phone');
     show('pickup');
-    const cd = $('#countdown');
-    cd.classList.add('cd-text'); cd.textContent = 'Pick up the phone';
     const hint = $('#pickupHint');
     clearTimer('cd');
     if (S.pickup === 'tap') { hint.textContent = 'Tap the button when the phone is at your ear.'; return; }
@@ -437,7 +440,7 @@
     const kind = T().overlay, u = Math.min(w, h) / 100, ac = accent();
     ctx.save(); ctx.textBaseline = 'middle';
     if (kind === 'lowerthird') {
-      const titleFont = '700 ' + (u * 4.4).toFixed(1) + 'px "Space Grotesk", Inter, sans-serif', subFont = '500 ' + (u * 2.8).toFixed(1) + 'px Inter, sans-serif';
+      const titleFont = '700 ' + (u * 4.4).toFixed(1) + 'px "Schibsted Grotesk", sans-serif', subFont = '500 ' + (u * 2.8).toFixed(1) + 'px "Schibsted Grotesk", sans-serif';
       ctx.font = titleFont; const tw = ctx.measureText(S.eventName).width;
       ctx.font = subFont; const sw = S.subtitle ? ctx.measureText(S.subtitle).width : 0;
       const lh = u * 9, lw = logoImg ? Math.min(u * 26, lh * (logoImg.width / logoImg.height || 1)) : 0;
@@ -464,7 +467,7 @@
       ctx.font = nameFont; const nw = ctx.measureText(S.eventName).width;
       ctx.font = dateFont; const dl = dateLabel(); const dw = ctx.measureText(dl).width;
       const heart = u * 3, pad = u * 2.2, gap = u * 1.4, bw = pad + heart + gap + nw + gap + dw + pad, bh = u * 8.4, x = u * 3, y = h - bh - u * 3;
-      rr(ctx, x, y, bw, bh, u * 1.6); ctx.fillStyle = 'rgba(43,34,32,0.55)'; ctx.fill();
+      rr(ctx, x, y, bw, bh, u * 1.6); ctx.fillStyle = 'rgba(44,22,32,0.62)'; ctx.fill();
       ctx.fillStyle = '#E9B872'; ctx.font = (heart * 1.25).toFixed(1) + 'px sans-serif'; ctx.fillText('♥', x + pad, y + bh / 2);
       ctx.fillStyle = '#FBF6F0'; ctx.font = nameFont; ctx.fillText(S.eventName, x + pad + heart + gap, y + bh / 2);
       ctx.fillStyle = 'rgba(251,246,240,0.9)'; ctx.font = dateFont; ctx.fillText(dl, x + pad + heart + gap + nw + gap, y + bh / 2 + u * 0.3);
@@ -484,6 +487,7 @@
     M.compRaf = requestAnimationFrame(loop);
     M.compInt = setInterval(() => { if (document.hidden) draw(); }, 66);
     let stream = null; try { stream = cv.captureStream ? cv.captureStream(30) : null; } catch (e) {}
+    M.still = () => { try { return cv.toDataURL('image/jpeg', 0.8); } catch (e) { return ''; } };
     M.compStop = () => { on = false; cancelAnimationFrame(M.compRaf); clearInterval(M.compInt); if (stream) stream.getTracks().forEach((t) => t.stop()); };
     return stream;
   }
@@ -499,6 +503,7 @@
     const chunks = [];
     rec.ondataavailable = (e) => { if (e.data && e.data.size) chunks.push(e.data); };
     rec.onstop = () => {
+      if (!state.still && M.still) state.still = M.still();
       if (M.compStop) { M.compStop(); M.compStop = null; }
       const mt = rec.mimeType || type || 'video/webm';
       state.blob = new Blob(chunks, { type: mt });
@@ -508,7 +513,7 @@
     };
     M.rec = rec;
     rec.start(1000);
-    state.t0 = Date.now(); state.warned = false; state.lastFinal = 0;
+    state.t0 = Date.now(); state.warned = false; state.lastFinal = 0; state.still = '';
     state.promptIdx = S.theme === 'party' ? Math.floor(Math.random() * Math.max(1, prompts().length)) : 0; renderPrompt();
     show('recording');
     const max = S.maxSeconds;
@@ -523,6 +528,7 @@
       if (warn && !state.warned) { state.warned = true; if (S.remindAt > 3) play('warn'); }
       const fin = left > 0 && sec <= 3; $('#finalNum').hidden = !fin; $('#finalNum').textContent = sec;
       if (fin && sec !== state.lastFinal) { state.lastFinal = sec; play('final'); }
+      if (!state.still && el > 1 && M.still) state.still = M.still(); // picture shown before the guest presses play
       if (el >= max) stopRec();
     };
     ui(); clearTimer('rec'); timers.rec = setInterval(ui, 200);
@@ -534,10 +540,22 @@
   function toReview() {
     if (state.url) URL.revokeObjectURL(state.url);
     state.url = URL.createObjectURL(state.blob);
+    $('#playVideo').poster = state.still || '';
     $('#playVideo').src = state.url;
-    $('#reviewMeta').textContent = fmt(state.duration) + ' · ' + sizeLabel(state.blob.size) + ' · .' + state.ext;
+    $('#reviewMeta').textContent = '';
+    drawPlay();
     show('review');
   }
+  // Our own simple player: tap the picture to play or pause.
+  const pv = $('#playVideo');
+  function drawPlay() {
+    const on = !pv.paused && !pv.ended, t = pv.ended ? 0 : pv.currentTime || 0;
+    $('#playBtn').classList.toggle('playing', on); $('#playBtn').setAttribute('aria-label', on ? 'Pause' : 'Play your message');
+    $('#playBar').style.setProperty('--p', Math.min(100, (t / Math.max(0.1, state.duration)) * 100).toFixed(1));
+    $('#playTime').textContent = fmt(t) + ' / ' + fmt(state.duration);
+  }
+  ['play', 'pause', 'ended', 'timeupdate'].forEach((ev) => pv.addEventListener(ev, drawPlay));
+  $('#playBtn').addEventListener('click', () => { if (pv.paused || pv.ended) { const p = pv.play(); if (p && p.catch) p.catch(() => {}); } else pv.pause(); });
   $('#againBtn').addEventListener('click', async () => { $('#playVideo').pause(); show('ready'); await ensureStream(); refresh(); });
 
   // ---------- Send & thanks ----------
@@ -574,7 +592,7 @@
     ['cd', 'rec', 'home'].forEach(clearTimer); stopClips();
     if (M.rec && M.rec.state !== 'inactive') { M.rec.onstop = null; M.rec.stop(); }
     if (M.compStop) { M.compStop(); M.compStop = null; }
-    $('#playVideo').pause(); $('#playVideo').removeAttribute('src');
+    $('#playVideo').pause(); $('#playVideo').removeAttribute('src'); $('#playVideo').removeAttribute('poster');
     if (state.url) { URL.revokeObjectURL(state.url); state.url = ''; }
     state.blob = null; M.error = null;
     $('#guestName').value = ''; $('#guestTeam').value = ''; $('#consentShare').checked = false;
@@ -638,12 +656,12 @@
     thanksSeconds: [[15, '15 s'], [25, '25 s'], [40, '40 s']],
   };
   const SAMPLE = {
-    corporate: 'background:#1E293B;color:#fff;font:700 24px "Space Grotesk",sans-serif',
+    corporate: 'background:#1E293B;color:#fff;font:700 24px "Schibsted Grotesk",sans-serif',
     party: 'background:#FFD23F;color:#1B1030;font:800 26px "Bricolage Grotesque",sans-serif',
-    wedding: 'background:#F4DED6;color:#2B2220;font:italic 600 28px "Cormorant Garamond",serif',
-    custom: 'background:#F1F5F9;color:#475569;font:700 24px "Space Grotesk",sans-serif',
+    wedding: 'background:#EFD8DD;color:#4F1A2C;font:italic 600 28px "Cormorant Garamond",serif',
+    custom: 'background:#F1F5F9;color:#475569;font:700 24px "Schibsted Grotesk",sans-serif',
   };
-  const COLOURS = ['#2459D6', '#0F766E', '#7C3AED', '#C2410C', '#D81B6A', '#A8473C', '#0F172A'];
+  const COLOURS = ['#2459D6', '#0F766E', '#7C3AED', '#C2410C', '#D81B6A', '#7A2B45', '#0F172A'];
   function buildStaff() {
     $('#themeCards').innerHTML = Object.entries(THEMES).map(([k, t]) => '<button type="button" data-theme-pick="' + k + '"><span class="sw" style=\'' + SAMPLE[k] + '\'>' + esc(t.label.split(' ')[0]) + '</span><b>' + esc(t.label) + '</b><small>' + esc(t.blurb) + '</small></button>').join('');
     $('#themeCards').addEventListener('click', (e) => { const b = e.target.closest('[data-theme-pick]'); if (!b) return; S.theme = b.dataset.themePick; saveSettings(); applyTheme(); renderStaff(!String(S.promptsText || '').trim()); });
@@ -770,6 +788,8 @@
 
   // ---------- Start ----------
   function init() {
+    // Load the fonts used by the overlay that is drawn into the videos
+    if (document.fonts && document.fonts.load) ['700 20px "Schibsted Grotesk"', '500 20px "Schibsted Grotesk"', '800 20px "Bricolage Grotesque"', 'italic 600 20px "Cormorant Garamond"', '500 20px "DM Sans"'].forEach((f) => document.fonts.load(f).catch(() => {}));
     applyTheme(); buildStaff();
     if (REMOTE) { $('#remoteCard').hidden = true; }
     else { const u = new URL(location.href); u.search = '?remote=1'; u.hash = ''; qrInto($('#remoteQr'), u.toString()); }
