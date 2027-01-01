@@ -32,6 +32,8 @@ jobs:
           CLOUDINARY_CLOUD_NAME: ${{ secrets.CLOUDINARY_CLOUD_NAME }}
           CLOUDINARY_API_KEY: ${{ secrets.CLOUDINARY_API_KEY }}
           CLOUDINARY_API_SECRET: ${{ secrets.CLOUDINARY_API_SECRET }}
-          GUESTBOOK_TAG: ${{ vars.GUESTBOOK_TAG }}
+          # Keep the tag in a secret: it contains the gallery code, and logs of a public repository are public.
+          # The variable is only a fallback until the secret exists.
+          GUESTBOOK_TAG: ${{ secrets.GUESTBOOK_TAG || vars.GUESTBOOK_TAG }}
           MAX_AGE_HOURS: ${{ vars.MAX_AGE_HOURS }}
           DRY_RUN: ${{ inputs.dry_run }}

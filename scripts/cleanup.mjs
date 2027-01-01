@@ -1,20 +1,26 @@
 // Deletes guestbook uploads from Cloudinary 24 hours after upload.
 // Runs hourly from .github/workflows/cloudinary-cleanup.yml.
-// Needs repository secrets: CLOUDINARY_CLOUD_NAME, CLOUDINARY_API_KEY, CLOUDINARY_API_SECRET.
-// Optional repository variables: GUESTBOOK_TAG (default "guestbook"), MAX_AGE_HOURS (default 24), DRY_RUN ("true" to only list).
+// Needs repository secrets: CLOUDINARY_CLOUD_NAME, CLOUDINARY_API_KEY, CLOUDINARY_API_SECRET, GUESTBOOK_TAG.
+// Optional repository variables: MAX_AGE_HOURS (default 24), DRY_RUN ("true" to only list).
 
 // Trim stray spaces or line breaks picked up when pasting secrets.
 const clean = (v) => String(v || '').replace(/\s+/g, '');
 const cloud = clean(process.env.CLOUDINARY_CLOUD_NAME);
 const key = clean(process.env.CLOUDINARY_API_KEY);
 const secret = clean(process.env.CLOUDINARY_API_SECRET);
-const tag = clean(process.env.GUESTBOOK_TAG) || 'guestbook';
+const tag = clean(process.env.GUESTBOOK_TAG);
 const maxAgeHours = Number(process.env.MAX_AGE_HOURS || 24);
 const dryRun = String(process.env.DRY_RUN || '').toLowerCase() === 'true';
 
 if (!cloud || !key || !secret) {
   console.log('Cloudinary secrets are not set yet, so there is nothing to clean up. Add CLOUDINARY_CLOUD_NAME, CLOUDINARY_API_KEY and CLOUDINARY_API_SECRET in Settings > Secrets and variables > Actions.');
   process.exit(0);
+}
+
+// Fail loudly: without the right tag nothing would ever be deleted.
+if (!/^guestbook-.{6,}$/.test(tag)) {
+  console.error('GUESTBOOK_TAG is missing or does not look like "guestbook-" plus the gallery code. Add it in Settings > Secrets and variables > Actions > Secrets. It must match the tag on the Cloudinary upload preset.');
+  process.exit(1);
 }
 
 // Describe the values without revealing them, to help spot a pasted-in-the-wrong-box mistake.

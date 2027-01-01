@@ -33,7 +33,7 @@ Pick **The Call** in **Staff panel → Event type** (saved on that device), or s
 
 ## After the event
 
-Open the **host gallery**, enter the gallery code (the part after `guestbook-` in the `GUESTBOOK_TAG` repository variable) and use **Download all (.zip)** **within 24 hours**.
+Open the **host gallery**, enter the gallery code (the part after `guestbook-` in the tag on the Cloudinary upload preset; keep it in a password manager) and use **Download all (.zip)** **within 24 hours**.
 
 ## Using a DSLR, external webcam or separate microphone
 
@@ -47,7 +47,7 @@ Event type, event details, logo, brand colour, questions, time limit, time-left 
 
 ## 24-hour clean-up
 
-Repository secrets `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET` and variable `GUESTBOOK_TAG` are set. The job runs hourly; files are deleted 24–25 hours after upload. To test: Actions → **Delete guestbook files after 24 hours** → Run workflow → tick **Only list what would be deleted**.
+Repository secrets `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET` and `GUESTBOOK_TAG` are needed. `GUESTBOOK_TAG` must be a **secret**, not a variable, because it contains the gallery code and the logs here are public. The job is scheduled hourly, but GitHub often runs it only every several hours, so files can stay online well past 24 hours. To test: Actions → **Delete guestbook files after 24 hours** → Run workflow → tick **Only list what would be deleted**.
 
 - GitHub pauses scheduled jobs in a repository with no activity for 60 days. Re-enable it from the Actions tab before your next event.
 - Never put the API secret in any web page or commit it to this repository.
